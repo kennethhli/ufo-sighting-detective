@@ -1,0 +1,30 @@
+# The Blue Book cases
+
+20 real UFO reports from 1947 to 1949, taken from Project Blue Book, the US Air Force's old UFO files. They're for testing whether the detective reaches the same answer the Air Force did.
+
+## Where they come from
+
+The files are [on the Internet Archive](https://archive.org/details/ProjectBlueBook_1940s_case_files), marked as public domain. The conclusions come from the record cards and the [Air Force's own index](https://archive.org/details/ProjectBlueBookIndexes). Each case in `blue_book.json` links to its scan.
+
+The reports are short summaries of what the witnesses said, not quotes. Claude wrote them from the files. They leave out names and what the Air Force decided.
+
+## How they were picked
+
+The rule was written before reading any of the cases:
+
+1. Sort the case files by name, then shuffle them with Python's `random.Random(1947)`.
+2. Go down the list and take a case if it has a date, a time, a place, a description, and one clear conclusion.
+3. Stop filling a group once it's full: 7 stars, planets, or Moon, 4 meteors, 3 balloons, 3 aircraft, and 3 unidentified.
+4. Skip missing or unreadable files, hoaxes, vague conclusions, and second reports of the same event.
+5. Never skip a case because the Air Force's answer looks wrong or the detective might miss it.
+
+`order` is each case's place in the shuffled list, counting from 0. The detective wasn't run on any of them until all 20 were saved.
+
+## What to keep in mind
+
+- This measures agreement with the Air Force, not the truth. Some of its answers look shaky.
+- The summaries were written knowing the official answer, so some bias could have slipped in.
+- 20 cases is a small test, and the mix of groups was chosen, so it doesn't show how common each answer is.
+- Three stars-and-planets cases don't name an exact object, so any star or planet counts.
+- Two are Venus in broad daylight, which the sky checker never lists.
+- Claude may have read about some of these cases during its training.
