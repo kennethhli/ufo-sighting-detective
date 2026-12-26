@@ -60,8 +60,11 @@ def main(argv=None) -> None:
         for p in result.passes:
             print(
                 f"  {p.name:<24} {clock(p.start, '%H:%M:%S')}-{clock(p.end, '%H:%M:%S')}  "
-                f"{p.path}, peak {p.peak_altitude:.0f}° up"
+                f"{p.path}, {p.start_altitude:.0f}° to {p.end_altitude:.0f}° up, "
+                f"peak {p.peak_altitude:.0f}°"
             )
+            print(f"    Start: {p.beginning}")
+            print(f"    End: {p.ending}")
         if not result.passes:
             print("  No sunlit passes found")
         print(f"  Checked {result.checked} of {len(args.satellites)}")

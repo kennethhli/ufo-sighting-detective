@@ -17,7 +17,10 @@ HEADLINES = {
 
 def show(case: Case) -> None:
     verdict = case.verdict
-    headline = HEADLINES.get(verdict.verdict) or f"Probably {verdict.object}"
+    if verdict.verdict == "unchecked":
+        headline = f"Nothing we checked fits, best guess: {verdict.object}"
+    else:
+        headline = HEADLINES.get(verdict.verdict) or f"Probably {verdict.object}"
     print(f"{headline} ({verdict.confidence}% confident)\n")
     print(verdict.summary)
     if verdict.evidence:

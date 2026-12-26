@@ -32,9 +32,13 @@ class SatellitePass:
     start: datetime
     peak: datetime
     end: datetime
+    start_altitude: float
     peak_altitude: float
+    end_altitude: float
     start_azimuth: float
     end_azimuth: float
+    beginning: str
+    ending: str
 
     @property
     def duration(self) -> timedelta:
@@ -95,6 +99,28 @@ def _verify_checksum(path, line: str) -> None:
         raise ValueError(f"{path}: damaged orbit line: {line!r}")
 
 
+def _beginning(first: int, up: np.ndarray, dark: np.ndarray) -> str:
+    """Why a satellite wasn't visible a moment earlier"""
+    if first == 0:
+        return "already visible when the time window started"
+    if not up[first - 1]:
+        return f"climbed above {MIN_ALTITUDE:.0f} degrees"
+    if not dark[first - 1]:
+        return "the sky got dark enough to see it"
+    return "came out of Earth's shadow, so it seemed to appear out of nowhere"
+
+
+def _ending(last: int, up: np.ndarray, dark: np.ndarray) -> str:
+    """Why a satellite stopped being visible"""
+    if last == len(up) - 1:
+        return "still visible when the time window ended"
+    if not up[last + 1]:
+        return f"sank below {MIN_ALTITUDE:.0f} degrees"
+    if not dark[last + 1]:
+        return "the sky got too bright to see it"
+    return "went into Earth's shadow, so it seemed to fade out"
+
+
 def check_satellites(
     observer: Observer, window: TimeWindow, satellites: list[EarthSatellite]
 ) -> SatelliteCheck:
@@ -125,6 +151,7 @@ def check_satellites(
             if not candidate.any():
                 continue
             # Checking for sunlight is slow, so skip the times when we couldn't see it anyway
+            up = altitude >= MIN_ALTITUDE
             where = np.flatnonzero(candidate)
             candidate[where] = satellite.at(times[where]).is_sunlit(ephemeris())
             for first, last in runs(candidate):
@@ -136,9 +163,13 @@ def check_satellites(
                         start=moments[first],
                         peak=moments[peak],
                         end=moments[last],
+                        start_altitude=float(altitude[first]),
                         peak_altitude=float(altitude[peak]),
+                        end_altitude=float(altitude[last]),
                         start_azimuth=float(azimuth[first]),
                         end_azimuth=float(azimuth[last]),
+                        beginning=_beginning(first, up, dark),
+                        ending=_ending(last, up, dark),
                     )
                 )
     passes.sort(key=lambda p: p.start)

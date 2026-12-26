@@ -41,11 +41,11 @@ You can only see a satellite when it's in sunlight and you're in the dark, so th
 Describe what someone saw, with the place, date, and time:
 
 ```bash
-uv run ufo-detective "A bright silent light crossed the whole sky over Paris in about three minutes, around 6:45 AM on December 26, 2026" \
+uv run ufo-detective "A bright silent light appeared high over Paris, glided down to the east, and was gone in about three minutes. It was around 6:45 AM on December 26, 2026" \
   --tle tests/fixtures/iss_2026-12-25.tle
 ```
 
-Claude reads the report, decides where and when to look, and runs the sky checker. Then it tells you what the person probably saw, what it ruled out, and what the case cost. If nothing fits, it says so.
+Claude reads the report, decides where and when to look, and runs the sky checker. Then it tells you what the person probably saw, what it ruled out, and what the case cost. If nothing fits, it says so. If it sounds more like a plane or a meteor, which it can't check, it tells you that's only a guess.
 
 It can only name something the sky checker actually found. If it makes something up, the answer gets sent back.
 

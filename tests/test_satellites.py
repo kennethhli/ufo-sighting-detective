@@ -5,6 +5,7 @@ import pytest
 
 from ufo_sighting_detective import Observer, TimeWindow, check_satellites, load_tles
 from ufo_sighting_detective.observer import timescale
+from ufo_sighting_detective.satellites import _beginning, _ending
 
 TLE = Path(__file__).parent / "fixtures" / "iss_2026-12-25.tle"
 PARIS = Observer(48.8566, 2.3522)
@@ -42,6 +43,11 @@ def test_finds_a_visible_pass(station):
     assert found.start < found.peak < found.end
     assert found.peak_altitude > 75
     assert found.path == "NW to E"
+    # It was in Earth's shadow until it was nearly overhead, then slid down to the east
+    assert found.start_altitude > 70
+    assert "came out of Earth's shadow" in found.beginning
+    assert found.end_altitude == pytest.approx(10, abs=1)
+    assert "sank below 10" in found.ending
     assert timedelta(minutes=2) < found.duration < timedelta(minutes=6)
     assert result.checked == 1
 
@@ -88,3 +94,25 @@ def test_rejects_bad_files(tmp_path, damage, message):
     path.write_text(damage(TLE.read_text()))
     with pytest.raises(ValueError, match=message):
         load_tles(path)
+
+
+def test_says_when_a_pass_is_cut_off_by_the_window(station):
+    middle = datetime(2026, 12, 26, 5, 43, tzinfo=UTC)
+    [found] = check_satellites(
+        PARIS, TimeWindow.around(middle, timedelta(seconds=30)), station
+    ).passes
+    assert "already visible" in found.beginning
+    assert "still visible" in found.ending
+
+
+@pytest.mark.parametrize(
+    ("up", "dark", "beginning", "ending"),
+    [
+        ([0, 1, 0], [1, 1, 1], "climbed", "sank"),
+        ([1, 1, 1], [0, 1, 0], "dark enough", "too bright"),
+        ([1, 1, 1], [1, 1, 1], "came out of Earth's shadow", "went into Earth's shadow"),
+    ],
+)
+def test_explains_why_a_pass_starts_and_ends(up, dark, beginning, ending):
+    assert beginning in _beginning(1, up, dark)
+    assert ending in _ending(1, up, dark)

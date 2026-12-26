@@ -32,7 +32,9 @@ def test_claude_gets_real_sky_results():
     found = json.loads(result["content"])
     [station] = found["satellites"]["passes"]
     assert station["name"] == "ISS (ZARYA)"
-    assert station["path"] == "NW to E"
+    assert station["direction"] == "NW to E"
+    assert station["start_altitude_degrees"] > 70
+    assert "came out of Earth's shadow" in station["beginning"]
     assert station["start"].startswith("2026-12-26 06:41")
     assert "Venus" in [s["name"] for s in found["moon_and_planets"]]
     assert found["sun_altitude_degrees"] < -6
@@ -75,6 +77,8 @@ def test_claude_can_recover_from_a_bad_call(mistake, problem):
         ({"confidence": 150}, "expected format"),
         ({"verdict": "aliens"}, "expected format"),
         ({"verdict": "unexplained"}, "object must be null"),
+        ({"verdict": "unchecked"}, "must be one of"),
+        ({"verdict": "unchecked", "object": None}, "must be one of"),
     ],
 )
 def test_rejects_verdicts_that_dont_add_up(bad, problem):
@@ -91,11 +95,12 @@ def test_cannot_name_an_object_without_checking():
     assert len(case.checks) == 1
 
 
-def test_cannot_call_it_unexplained_without_checking():
-    unexplained = gives_verdict(verdict="unexplained", object=None)
-    claude = FakeClaude(unexplained, asks_for_sky(), unexplained)
+@pytest.mark.parametrize(("verdict", "thing"), [("unexplained", None), ("unchecked", "aircraft")])
+def test_must_check_the_sky_before_giving_up_on_it(verdict, thing):
+    answer = gives_verdict(verdict=verdict, object=thing)
+    claude = FakeClaude(answer, asks_for_sky(), answer)
     case = detective(claude).solve(REPORT)
-    assert case.verdict.verdict == "unexplained"
+    assert case.verdict.verdict == verdict
     assert len(case.checks) == 1
 
 
@@ -176,6 +181,14 @@ def test_command_prints_the_verdict(capsys):
     assert "Venus: Planets don't cross" in output
     assert "1 sky check, claude-haiku-5-5, $0.0004" in output
     assert "not checked" not in output
+
+
+def test_command_is_clear_that_a_guess_was_not_checked(capsys):
+    claude = FakeClaude(asks_for_sky(), gives_verdict(verdict="unchecked", object="aircraft"))
+    main([REPORT, "--tle", str(TLE)], client=claude.client)
+    output = capsys.readouterr().out
+    assert "Nothing we checked fits, best guess: aircraft" in output
+    assert "Probably" not in output
 
 
 def test_command_warns_when_satellites_were_skipped(capsys):
