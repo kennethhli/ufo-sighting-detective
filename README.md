@@ -15,10 +15,15 @@ That's Paris on the night Jupiter and Saturn nearly touched:
 
 ```
 Moon and planets
-  Moon     17:15-18:15  SE, 31° up
-  Jupiter  17:34-18:15  SW, 13° up, magnitude -2.0
-  Mars     17:34-18:15  SE, 39° up, magnitude -0.5
-  Saturn   17:34-18:15  SW, 13° up, magnitude 0.7
+  Moon           17:15-18:15  SE, 31° up
+  Jupiter        17:34-18:15  SW, 13° up, magnitude -2.0
+  Mars           17:34-18:15  SE, 39° up, magnitude -0.5
+  Saturn         17:34-18:15  SW, 13° up, magnitude 0.7
+
+Bright stars
+  Vega           17:34-18:15  W, 45° up, magnitude 0.0
+  Capella        17:34-18:15  NE, 29° up, magnitude 0.1
+  ...
 ```
 
 People rarely remember the exact minute they saw something, so it looks 30 minutes either side. Use `--margin` to change that.
@@ -61,12 +66,15 @@ It uses Claude Haiku unless you pick another model with `--model`.
 
 I checked it against [NASA's JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). The Sun, Moon, and planets land within 0.02° of NASA's positions. The space station is within 0.5° when the orbit data is less than two days old.
 
+Star positions come from the [Hipparcos catalog](https://heasarc.gsfc.nasa.gov/W3Browse/all/hipparcos.html) and match [Astropy](https://www.astropy.org) within 0.02°.
+
 It doesn't know everything, though:
 
 - It assumes the sky was clear.
 - It can't tell how bright a satellite was, so some may have been too faint to notice.
-- It doesn't look at stars, planes, meteors, or rocket launches.
-- How bright a planet has to be to stand out at dusk is a rule of thumb.
+- It only knows the 21 brightest stars.
+- It doesn't look at planes, meteors, or rocket launches.
+- How bright a planet or star has to be to stand out at dusk is a rule of thumb.
 - Claude works out the coordinates from the place name, so a tiny town could be a bit off.
 
 ## Running the tests

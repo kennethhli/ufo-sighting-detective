@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 from .observer import Observer, TimeWindow
 from .planets import check_planets
 from .satellites import check_satellites, load_tles
+from .stars import check_stars
 
 
 def parse_args(argv=None):
@@ -41,16 +42,17 @@ def main(argv=None) -> None:
     day = "%Y-%m-%d %H:%M"
     print(f"Sky from {clock(args.window.start, day)} to {clock(args.window.end, day)} ({args.tz})")
 
-    print("\nMoon and planets")
-    sightings = check_planets(args.observer, args.window)
-    for s in sightings:
-        brightness = "" if s.magnitude is None else f", magnitude {s.magnitude:.1f}"
-        print(
-            f"  {s.name:<8} {clock(s.start)}-{clock(s.end)}  "
-            f"{s.direction}, {s.start_altitude:.0f}° up{brightness}"
-        )
-    if not sightings:
-        print("  None visible")
+    for title, check in {"Moon and planets": check_planets, "Bright stars": check_stars}.items():
+        print(f"\n{title}")
+        sightings = check(args.observer, args.window)
+        for s in sightings:
+            brightness = "" if s.magnitude is None else f", magnitude {s.magnitude:.1f}"
+            print(
+                f"  {s.name:<14} {clock(s.start)}-{clock(s.end)}  "
+                f"{s.direction}, {s.start_altitude:.0f}° up{brightness}"
+            )
+        if not sightings:
+            print("  None visible")
 
     print("\nSatellites")
     if args.satellites is None:

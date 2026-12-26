@@ -21,7 +21,10 @@ def show(case: Case) -> None:
         headline = f"Nothing we checked fits, best guess: {verdict.object}"
     else:
         headline = HEADLINES.get(verdict.verdict) or f"Probably {verdict.object}"
-    print(f"{headline} ({verdict.confidence}% confident)\n")
+    # A confidence number doesn't mean much when there was nothing to check
+    if verdict.verdict != "not_enough_information":
+        headline += f" ({verdict.confidence}% confident)"
+    print(f"{headline}\n")
     print(verdict.summary)
     if verdict.evidence:
         print("\nEvidence")

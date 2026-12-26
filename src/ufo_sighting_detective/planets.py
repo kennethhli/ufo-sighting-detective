@@ -24,7 +24,7 @@ PLANETS = {
 
 
 @dataclass(frozen=True)
-class PlanetSighting:
+class Sighting:
     """A stretch of time when you could see something without it dropping out of view"""
 
     name: str
@@ -45,7 +45,7 @@ def faintest_visible(sun_altitude: np.ndarray) -> np.ndarray:
     """How bright something has to be before a regular person would notice it
 
     These numbers are rules of thumb, not measurements
-    Lower means brighter, so -inf means no planet stands a chance
+    Lower means brighter, so -inf means nothing stands a chance
     """
     return np.select(
         [sun_altitude > -0.833, sun_altitude > -6, sun_altitude > -12],
@@ -54,7 +54,7 @@ def faintest_visible(sun_altitude: np.ndarray) -> np.ndarray:
     )
 
 
-def check_planets(observer: Observer, window: TimeWindow) -> list[PlanetSighting]:
+def check_planets(observer: Observer, window: TimeWindow) -> list[Sighting]:
     """Find which planets you could see and whether the Moon was up, assuming no clouds"""
     moments = window.samples(STEP)
     times = timescale().from_datetimes(moments)
@@ -73,18 +73,27 @@ def check_planets(observer: Observer, window: TimeWindow) -> list[PlanetSighting
         else:
             magnitude = np.asarray(planetary_magnitude(astrometric))
             up &= magnitude <= limit
-        for first, last in runs(up):
-            sightings.append(
-                PlanetSighting(
-                    name=name,
-                    start=moments[first],
-                    end=moments[last],
-                    start_altitude=float(altitude[first]),
-                    start_azimuth=float(azimuth[first]),
-                    end_altitude=float(altitude[last]),
-                    end_azimuth=float(azimuth[last]),
-                    magnitude=None if magnitude is None else float(magnitude[first]),
-                )
-            )
-    # Brightest first, and the Moon beats everything
+        sightings += find_sightings(name, moments, up, altitude, azimuth, magnitude)
+    return brightest_first(sightings)
+
+
+def find_sightings(name, moments, visible, altitude, azimuth, magnitude) -> list[Sighting]:
+    """Turn each stretch of visible moments into a sighting"""
+    return [
+        Sighting(
+            name=name,
+            start=moments[first],
+            end=moments[last],
+            start_altitude=float(altitude[first]),
+            start_azimuth=float(azimuth[first]),
+            end_altitude=float(altitude[last]),
+            end_azimuth=float(azimuth[last]),
+            magnitude=None if magnitude is None else float(magnitude[first]),
+        )
+        for first, last in runs(visible)
+    ]
+
+
+def brightest_first(sightings: list[Sighting]) -> list[Sighting]:
+    """Sort by brightness, where the Moon beats everything"""
     return sorted(sightings, key=lambda s: -np.inf if s.magnitude is None else s.magnitude)

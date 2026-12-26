@@ -88,6 +88,21 @@ def test_rejects_verdicts_that_dont_add_up(bad, problem):
     assert case.verdict.object == "ISS (ZARYA)"
 
 
+def test_can_name_a_star_that_was_up():
+    claude = FakeClaude(asks_for_sky(), gives_verdict(object="Arcturus"), gives_verdict())
+    found = detective(claude).solve(REPORT)
+    stars = json.loads(claude.tool_result(1)["content"])["bright_stars"]
+    assert "Arcturus" in [s["name"] for s in stars]
+    assert found.verdict.object == "Arcturus"
+    assert len(claude.requests) == 2
+
+
+def test_cannot_name_a_star_that_was_down():
+    # Canopus never rises in Paris
+    claude = FakeClaude(asks_for_sky(), gives_verdict(object="Canopus"), gives_verdict())
+    assert detective(claude).solve(REPORT).verdict.object == "ISS (ZARYA)"
+
+
 def test_cannot_name_an_object_without_checking():
     claude = FakeClaude(gives_verdict(), asks_for_sky(), gives_verdict())
     case = detective(claude).solve(REPORT)
@@ -189,6 +204,14 @@ def test_command_is_clear_that_a_guess_was_not_checked(capsys):
     output = capsys.readouterr().out
     assert "Nothing we checked fits, best guess: aircraft" in output
     assert "Probably" not in output
+
+
+def test_command_skips_confidence_when_there_was_nothing_to_check(capsys):
+    claude = FakeClaude(gives_verdict(verdict="not_enough_information", object=None))
+    main(["saw a light once"], client=claude.client)
+    output = capsys.readouterr().out
+    assert output.startswith("Not enough information\n")
+    assert "confident" not in output
 
 
 def test_command_warns_when_satellites_were_skipped(capsys):
