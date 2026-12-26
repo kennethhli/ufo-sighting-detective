@@ -4,6 +4,7 @@ import warnings
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from functools import cache
+from zoneinfo import ZoneInfo
 
 import numpy as np
 from skyfield.api import Loader, load, wgs84
@@ -87,6 +88,22 @@ class TimeWindow:
     @classmethod
     def around(cls, moment: datetime, margin: timedelta) -> "TimeWindow":
         return cls(moment - margin, moment + margin)
+
+    @classmethod
+    def around_local(cls, time: str, timezone: str, margin_minutes: float) -> "TimeWindow":
+        """Build a window from a local time like '2023-03-01 18:30'"""
+        try:
+            zone = ZoneInfo(timezone)
+        except (KeyError, ValueError, OSError):
+            raise ValueError(f"Unknown time zone: {timezone}") from None
+        moment = datetime.fromisoformat(time)
+        if moment.tzinfo is not None:
+            raise ValueError("Use a local time with no offset, the time zone goes separately")
+        try:
+            margin = timedelta(minutes=margin_minutes)
+            return cls.around(moment.replace(tzinfo=zone), margin)
+        except OverflowError:
+            raise ValueError("That time or margin is out of range") from None
 
     def samples(self, step: timedelta) -> list[datetime]:
         """Evenly spaced times in UTC, always including the start and end"""

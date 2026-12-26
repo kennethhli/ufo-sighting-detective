@@ -1,7 +1,7 @@
 """The sky-check command, which prints what you could see from a place and time"""
 
 import argparse
-from datetime import datetime, timedelta
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from .observer import Observer, TimeWindow
@@ -23,20 +23,12 @@ def parse_args(argv=None):
     parser.add_argument("--tle", help="file of satellite orbits from around that date")
     args = parser.parse_args(argv)
     try:
-        zone = ZoneInfo(args.tz)
-    except (KeyError, ValueError, OSError):
-        parser.error(f"unknown time zone: {args.tz}")
-    try:
-        moment = datetime.fromisoformat(args.time)
-        if moment.tzinfo is not None:
-            parser.error("--time should be local time without an offset; use --tz for the zone")
-        margin = timedelta(minutes=args.margin)
-        args.window = TimeWindow.around(moment.replace(tzinfo=zone), margin)
+        args.window = TimeWindow.around_local(args.time, args.tz, args.margin)
         args.observer = Observer(args.lat, args.lon)
         args.satellites = load_tles(args.tle) if args.tle else None
-    except (ValueError, OSError, OverflowError) as error:
+    except (ValueError, OSError) as error:
         parser.error(str(error))
-    args.zone = zone
+    args.zone = ZoneInfo(args.tz)
     return args
 
 

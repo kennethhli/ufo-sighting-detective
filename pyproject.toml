@@ -8,12 +8,17 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "anthropic>=2.25",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
     "skyfield>=1.55",
     "skyfield-data>=7.0.0",
+    "tzdata>=2026.6",
 ]
 
 [project.scripts]
 sky-check = "ufo_sighting_detective.cli:main"
+ufo-detective = "ufo_sighting_detective.detective_cli:main"
 
 [build-system]
 requires = ["uv_build>=0.11.26,<0.12.0"]

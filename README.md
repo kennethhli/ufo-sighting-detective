@@ -2,7 +2,7 @@
 
 Explains UFO sightings by checking what was actually in the sky.
 
-## Try it
+## Check the sky
 
 You'll need [uv](https://docs.astral.sh/uv/). Then:
 
@@ -36,6 +36,27 @@ Get current orbits from [CelesTrak](https://celestrak.org/NORAD/elements/), or o
 
 You can only see a satellite when it's in sunlight and you're in the dark, so those are the only passes it lists.
 
+## Investigate a report
+
+Describe what someone saw, with the place, date, and time:
+
+```bash
+uv run ufo-detective "A bright silent light crossed the whole sky over Paris in about three minutes, around 6:45 AM on December 26, 2026" \
+  --tle tests/fixtures/iss_2026-12-25.tle
+```
+
+Claude reads the report, decides where and when to look, and runs the sky checker. Then it tells you what the person probably saw, what it ruled out, and what the case cost. If nothing fits, it says so.
+
+It can only name something the sky checker actually found. If it makes something up, the answer gets sent back.
+
+You'll need a [Claude API key](https://platform.claude.com) in a file named `.env`:
+
+```
+ANTHROPIC_API_KEY=your-key-here
+```
+
+It uses Claude Haiku unless you pick another model with `--model`.
+
 ## Can you trust it?
 
 I checked it against [NASA's JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). The Sun, Moon, and planets land within 0.02° of NASA's positions. The space station is within 0.5° when the orbit data is less than two days old.
@@ -46,9 +67,12 @@ It doesn't know everything, though:
 - It can't tell how bright a satellite was, so some may have been too faint to notice.
 - It doesn't look at stars, planes, meteors, or rocket launches.
 - How bright a planet has to be to stand out at dusk is a rule of thumb.
+- Claude works out the coordinates from the place name, so a tiny town could be a bit off.
 
 ## Running the tests
 
 ```bash
 uv run pytest
 ```
+
+The tests use pre-written replies instead of the real Claude, so they're free and don't need a key.
