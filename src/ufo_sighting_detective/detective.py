@@ -3,13 +3,12 @@
 import json
 from dataclasses import dataclass, field
 from typing import Literal, get_args
-from zoneinfo import ZoneInfo
 
 import anthropic
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from skyfield.api import EarthSatellite
 
-from .observer import Observer, TimeWindow, compass, timescale
+from .observer import Observer, TimeWindow, compass, find_zone, timescale
 from .planets import check_planets
 from .satellites import check_satellites
 from .stars import check_stars
@@ -48,6 +47,12 @@ and how long it lasted. Stars, planets, and the Moon seem to stay put over a few
 bright star low in the sky can twinkle hard and flash different colors, while planets usually \
 shine steadily. Satellites glide steadily across the sky and are gone within minutes, and there \
 were none before October 1957.
+
+Use the clock the report gives. If it names one, like Central Standard Time or UTC, pass that \
+exact offset, like UTC-6, even if the place normally uses a different zone or would have been on \
+daylight time. Standard time is UTC-5 for Eastern, UTC-6 for Central, UTC-7 for Mountain, and \
+UTC-8 for Pacific, and daylight time is one hour ahead of that. If the report only says local \
+time, use the place's own zone, like America/Chicago.
 
 Venus can be seen in full daylight as a small, still, white or silver dot, high up and easy to \
 mistake for something shiny. Most people never notice it, so it needs a good match in direction \
@@ -114,7 +119,10 @@ CHECK_SKY = {
             },
             "timezone": {
                 "type": "string",
-                "description": "IANA time zone, like America/Los_Angeles",
+                "description": (
+                    "The exact offset if the report names its clock, like UTC-6 for Central "
+                    "Standard Time. Otherwise the place's IANA zone, like America/Los_Angeles"
+                ),
             },
             "margin_minutes": {
                 "type": "number",
@@ -253,7 +261,7 @@ class Detective:
         """Run the sky checker and boil the results down for Claude"""
         observer = Observer(latitude, longitude)
         window = TimeWindow.around_local(local_time, timezone, margin_minutes)
-        zone = ZoneInfo(timezone)
+        zone = find_zone(timezone)
 
         def clock(moment):
             return moment.astimezone(zone).strftime("%Y-%m-%d %H:%M:%S")
@@ -270,6 +278,8 @@ class Detective:
 
         middle = window.start + (window.end - window.start) / 2
         return {
+            # Lets Claude notice if it picked daylight time by accident
+            "clock_used": middle.astimezone(zone).strftime("%Z (%:z from UTC)"),
             "sun_altitude_degrees": round(
                 float(observer.sun_altitude(timescale().from_datetime(middle))), 1
             ),

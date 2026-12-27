@@ -1,8 +1,9 @@
 """Where and when a sighting happened, plus the astronomy data everything else uses"""
 
+import re
 import warnings
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta, timezone, tzinfo
 from functools import cache
 from zoneinfo import ZoneInfo
 
@@ -68,6 +69,21 @@ class Observer:
         return sun.altaz()[0].degrees
 
 
+def find_zone(name: str) -> tzinfo:
+    """Look up a place like 'America/Chicago', or a fixed offset like 'UTC-6'"""
+    if offset := re.fullmatch(r"UTC([+-])(\d{1,2})(?::([0-5]\d))?", name):
+        sign, hours, minutes = offset.groups()
+        shift = timedelta(hours=int(hours), minutes=int(minutes or 0))
+        # No place on Earth is further than this from UTC
+        if shift <= timedelta(hours=14):
+            return timezone(-shift if sign == "-" else shift)
+        raise ValueError(f"Unknown time zone: {name}")
+    try:
+        return ZoneInfo(name)
+    except (KeyError, ValueError, OSError):
+        raise ValueError(f"Unknown time zone: {name}") from None
+
+
 @dataclass(frozen=True)
 class TimeWindow:
     """A range of times, since people rarely remember the exact minute"""
@@ -92,10 +108,7 @@ class TimeWindow:
     @classmethod
     def around_local(cls, time: str, timezone: str, margin_minutes: float) -> "TimeWindow":
         """Build a window from a local time like '2023-03-01 18:30'"""
-        try:
-            zone = ZoneInfo(timezone)
-        except (KeyError, ValueError, OSError):
-            raise ValueError(f"Unknown time zone: {timezone}") from None
+        zone = find_zone(timezone)
         moment = datetime.fromisoformat(time)
         if moment.tzinfo is not None:
             raise ValueError("Use a local time with no offset, the time zone goes separately")

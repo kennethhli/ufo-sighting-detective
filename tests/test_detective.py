@@ -235,3 +235,29 @@ def test_command_explains_a_missing_key(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
     with pytest.raises(SystemExit, match="No API key"):
         main([REPORT])
+
+
+@pytest.mark.parametrize(
+    ("zone", "clock", "mercury"),
+    [
+        ("America/Chicago", "CDT (-05:00 from UTC)", True),
+        ("UTC-6", "UTC-06:00 (-06:00 from UTC)", False),
+    ],
+)
+def test_standard_time_in_summer_is_an_hour_later(zone, clock, mercury):
+    # Mercury set in Texas between 9 PM daylight time and 9 PM standard time
+    claude = FakeClaude(
+        asks_for_sky(
+            latitude=31.13,
+            longitude=-97.77,
+            local_time="1949-05-06 21:00",
+            timezone=zone,
+            margin_minutes=10,
+        ),
+        gives_verdict(object="Saturn"),
+    )
+    detective(claude).solve("Bright light at 9 PM Central Standard Time, Camp Hood, Texas")
+    found = json.loads(claude.tool_result()["content"])
+    assert found["clock_used"] == clock
+    assert ("Mercury" in [s["name"] for s in found["moon_and_planets"]]) is mercury
+    assert found["moon_and_planets"][0]["visible_from"].startswith("1949-05-06 20:5")

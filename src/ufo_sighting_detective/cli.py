@@ -2,9 +2,8 @@
 
 import argparse
 from datetime import datetime
-from zoneinfo import ZoneInfo
 
-from .observer import Observer, TimeWindow, timescale
+from .observer import Observer, TimeWindow, find_zone, timescale
 from .planets import SUNRISE, check_planets
 from .satellites import check_satellites, load_tles
 from .stars import check_stars
@@ -17,7 +16,7 @@ def parse_args(argv=None):
     parser.add_argument("--lat", type=float, required=True, help="latitude, north is positive")
     parser.add_argument("--lon", type=float, required=True, help="longitude, east is positive")
     parser.add_argument("--time", required=True, help="local time, like '2023-03-01 18:30'")
-    parser.add_argument("--tz", required=True, help="time zone, like America/Los_Angeles")
+    parser.add_argument("--tz", required=True, help="time zone, like America/Los_Angeles or UTC-8")
     parser.add_argument(
         "--margin", type=float, default=30, help="minutes to check either side (default: 30)"
     )
@@ -29,7 +28,7 @@ def parse_args(argv=None):
         args.satellites = load_tles(args.tle) if args.tle else None
     except (ValueError, OSError) as error:
         parser.error(str(error))
-    args.zone = ZoneInfo(args.tz)
+    args.zone = find_zone(args.tz)
     return args
 
 

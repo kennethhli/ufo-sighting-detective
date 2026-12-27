@@ -84,3 +84,17 @@ def test_cli_rejects_bad_input(extra, capsys):
     with pytest.raises(SystemExit) as stopped:
         main([*PARIS_ARGS, *extra])
     assert stopped.value.code == 2
+
+
+@pytest.mark.parametrize(
+    ("name", "hours"), [("UTC-6", -6), ("UTC+5:30", 5.5), ("UTC-03:30", -3.5), ("UTC", 0)]
+)
+def test_fixed_offsets(name, hours):
+    window = TimeWindow.around_local("1949-05-06 21:00", name, 10)
+    assert window.start.utcoffset() == timedelta(hours=hours)
+
+
+@pytest.mark.parametrize("name", ["UTC-15", "UTC+99", "UTC-6:75", "UTC6", "UTC-", "CDT-ish", ""])
+def test_rejects_unknown_zones(name):
+    with pytest.raises(ValueError, match="Unknown time zone"):
+        TimeWindow.around_local("1949-05-06 21:00", name, 10)

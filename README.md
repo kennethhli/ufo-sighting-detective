@@ -28,6 +28,8 @@ Bright stars
 
 People rarely remember the exact minute they saw something, so it looks 30 minutes either side. Use `--margin` to change that.
 
+If you know the exact clock, `--tz` also takes an offset, like `UTC-6` for Central Standard Time.
+
 ## Adding satellites
 
 Satellite orbits shift all the time, so you need orbit data (a TLE file) from within a week of the sighting. There's one for the space station in this repo:
@@ -68,7 +70,7 @@ I checked it against [NASA's JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). 
 
 Star positions come from the [Hipparcos catalog](https://heasarc.gsfc.nasa.gov/W3Browse/all/hipparcos.html) and match [Astropy](https://www.astropy.org) within 0.02°.
 
-The detective is still a work in progress. In its first test, on 20 real UFO cases from the 1940s, it agreed with the Air Force on 7. I've fixed some of what went wrong since, but it hasn't been tested on new cases yet. [Here's how it was tested and what it got wrong](evals/README.md).
+The detective is still a work in progress. In its first test, on 20 real UFO cases from the 1940s, it agreed with the Air Force on 7. After some fixes, it agreed on 8 of 19 new ones, which is too close to call an improvement. [Here's how it was tested and what it got wrong](evals/README.md).
 
 It doesn't know everything, either:
 
