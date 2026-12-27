@@ -68,7 +68,9 @@ I checked it against [NASA's JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). 
 
 Star positions come from the [Hipparcos catalog](https://heasarc.gsfc.nasa.gov/W3Browse/all/hipparcos.html) and match [Astropy](https://www.astropy.org) within 0.02°.
 
-It doesn't know everything, though:
+The detective is still a work in progress. On 20 real UFO cases from the 1940s, it agreed with the Air Force on 7. [Here's how it was tested and what it got wrong](evals/README.md).
+
+It doesn't know everything, either:
 
 - It assumes the sky was clear.
 - It can't tell how bright a satellite was, so some may have been too faint to notice.

@@ -28,3 +28,32 @@ The rule was written before reading any of the cases:
 - Three stars-and-planets cases don't name an exact object, so any star or planet counts.
 - Two are Venus in broad daylight, which the sky checker never lists.
 - Claude may have read about some of these cases during its training.
+
+## How the detective did
+
+It agreed with the Air Force on **7 of 20** cases, using Claude Haiku 5.5 on December 26, 2026. This is the first and only run so far, and it cost about 2 cents.
+
+| What the Air Force said | Agreed |
+|---|---|
+| Star, planet, or Moon | 2 of 7 |
+| Meteor | 0 of 4 |
+| Balloon | 2 of 3 |
+| Aircraft | 1 of 3 |
+| Unidentified | 2 of 3 |
+
+What went wrong:
+
+- **It gave up too easily.** 7 of the 13 misses were "unexplained" when the Air Force had an answer.
+- **It can't see Venus in daylight.** Venus was high in the sky for both daytime Venus cases, but the sky checker left it out. In one, the detective wrongly said no planets were up.
+- **It named a Moon nobody could see.** The sky checker listed a Moon that was less than 1% lit and right next to the Sun.
+- **It never guessed meteor.** One was a five-second streak and another a single flash. The other two don't sound much like meteors, so the Air Force could be wrong there.
+
+Its average confidence was 54%, but it only agreed 35% of the time.
+
+The full answers are in [`results/`](results/). To run it again:
+
+```bash
+uv run python evals/score.py --out evals/results/another-run.json
+```
+
+The scoring rules were written before the first run. It has to name the same thing as the Air Force, and "unexplained" only counts for unidentified cases. Answers can change a little from run to run.
