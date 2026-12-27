@@ -26,12 +26,12 @@ The rule was written before reading any of the cases:
 - The summaries were written knowing the official answer, so some bias could have slipped in.
 - 20 cases is a small test, and the mix of groups was chosen, so it doesn't show how common each answer is.
 - Three stars-and-planets cases don't name an exact object, so any star or planet counts.
-- Two are Venus in broad daylight, which the sky checker never lists.
+- Two are Venus in broad daylight, which the sky checker couldn't list during the first run.
 - Claude may have read about some of these cases during its training.
 
 ## How the detective did
 
-It agreed with the Air Force on **7 of 20** cases, using Claude Haiku 5.5 on December 26, 2026. This is the first and only run so far, and it cost about 2 cents.
+It agreed with the Air Force on **7 of 20** cases, using Claude Haiku 5.5 on December 26, 2026. This was the first run, before any fixes, and it cost about 2 cents.
 
 | What the Air Force said | Agreed |
 |---|---|
@@ -50,7 +50,17 @@ What went wrong:
 
 Its average confidence was 54%, but it only agreed 35% of the time.
 
-The full answers are in [`results/`](results/). To run it again:
+## After some fixes
+
+The sky checker now lists Venus in daylight and leaves out a Moon that's too close to the Sun to see. The detective also got better instructions on what meteors, balloons, and aircraft look like, and on when to say "unexplained".
+
+On the same 20 cases it then agreed on 12. **That's practice, not a real score**, because the fixes came from studying these cases. It needs new cases for a fair one.
+
+It still mixes up meteors and aircraft (1 of 4 meteors), and it got one case wrong that it had right before: the Moon in Limona, Florida.
+
+## Run it yourself
+
+The full answers are in [`results/`](results/). The practice run ends in `-practice`. To run it again:
 
 ```bash
 uv run python evals/score.py --out evals/results/another-run.json

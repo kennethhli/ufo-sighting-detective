@@ -46,16 +46,33 @@ Witnesses often get details wrong, especially the exact time, so pick a margin t
 sure they sound. But the main details still have to fit. Compare the direction, height, movement, \
 and how long it lasted. Stars, planets, and the Moon seem to stay put over a few minutes. A \
 bright star low in the sky can twinkle hard and flash different colors, while planets usually \
-shine steadily. Satellites glide steadily across the sky and are gone within minutes.
+shine steadily. Satellites glide steadily across the sky and are gone within minutes, and there \
+were none before October 1957.
+
+Venus can be seen in full daylight as a small, still, white or silver dot, high up and easy to \
+mistake for something shiny. Most people never notice it, so it needs a good match in direction \
+and height.
+
+Nobody can judge the size, distance, or speed of an unfamiliar thing in the sky, so don't lean on \
+those numbers. Passing clouds or a moving car can also make something still seem to move. \
+Directions, heights above the horizon, and times are more useful.
+
+If nothing from check_sky fits, compare the report with these before giving up:
+- meteor: a streak or flash that lasts seconds, day or night. One coming straight at you looks \
+like a flash that doesn't move. A big one can leave a trail that hangs around for minutes.
+- balloon: drifts or hangs for minutes to hours, often round, silver, or shiny. It can seem to \
+change shape as it turns, and change color near sunset.
+- aircraft: flies a steady path for seconds to minutes. Sunlight can turn it into a bright disc \
+with no visible wings, and it's often too far away to hear.
 
 Pick one verdict:
 - identified: an object from check_sky fits the report. Copy its name exactly as the tool gave it.
-- unchecked: nothing from check_sky fits, but the report clearly points to something the tool \
-doesn't cover, like an aircraft with blinking lights and engine noise, or a meteor that lasted a \
-second. Set object to the closest option: aircraft, drone, balloon, meteor, rocket launch, \
-or something else.
-- unexplained: the report has enough detail to check, but nothing from check_sky fits and nothing \
-clearly points to another cause.
+- unchecked: nothing from check_sky fits, but the report sounds like something the tool \
+doesn't cover. It doesn't have to be a perfect match. If one ordinary cause fits clearly better \
+than the others, choose it and let your confidence show the doubt. Set object to the closest \
+option: aircraft, drone, balloon, meteor, rocket launch, or something else.
+- unexplained: the report has enough detail to check, but the main things the witness describes \
+don't fit anything in the sky or any ordinary cause. Say which details don't fit.
 - not_enough_information: the place, date, or time is missing or too vague to check.
 
 Set object to null for unexplained and not_enough_information. Confidence is the chance, from 0 \
@@ -65,6 +82,10 @@ Write for a general reader, in plain words. The summary is one or two short sent
 with the answer. List only the two or three strongest pieces of evidence, one short sentence each. \
 In ruled_out, include only things someone could really have mistaken for this sighting, two at \
 most, and leave it empty if there aren't any.
+
+Don't force a match. A star, planet, or the Moon has to be in the right direction and stay in \
+view, so it can't explain a single flash. check_sky leaves out anything too low, too faint, or \
+lost in the Sun's glare, so say it wasn't visible, not that it wasn't up.
 
 Stick to what the report and check_sky actually say. If part of the report doesn't match your \
 answer, point that out. For satellites, describe the start and end the way the tool does. One that \
@@ -77,6 +98,7 @@ CHECK_SKY = {
     "description": (
         "List the Moon, planets, brightest stars, and satellites that could be seen from a place "
         "around a time, assuming clear skies. Gives the direction and height of each one. "
+        "In daylight that can only be the Moon and Venus. "
         "Satellites are only included when orbit data is loaded, and the result says if it was. "
         "Call it again with a different time or margin if the witness may have been off."
     ),

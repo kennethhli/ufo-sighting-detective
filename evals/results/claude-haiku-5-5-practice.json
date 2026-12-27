@@ -1,0 +1,2109 @@
+[
+  {
+    "id": "1949-05-6311547",
+    "group": "star or planet",
+    "expected": "any star or planet",
+    "correct": false,
+    "verdict": "unexplained",
+    "object": null,
+    "confidence": 65,
+    "summary": "The Moon and the reddish star near it fit the sky that night, most likely Antares, but nothing in the sky matches the two stationary greenish lights that low over the ridge, brightened, and then vanished one after another. Those are the main part of the report, so the sighting stays unexplained.",
+    "evidence": [
+      "The Moon was in the southeast at about 12 to 21 degrees altitude during the report window, consistent with the witness watching it rise.",
+      "The check found no bright object in the low east to southeast sky that matches two greenish lights about 3 degrees apart, 3 to 4 degrees above the ridge.",
+      "Stars and planets stay put and do not blink out in pairs, and the tool found no satellites to check (no orbit data loaded), so nothing ordinary in the check explains the disappearances."
+    ],
+    "ruled_out": [
+      {
+        "object": "Antares",
+        "reason": "It was low in the southeast near the Moon and reddish, so it probably explains the reddish star the witness mentions, but it cannot explain the two greenish objects that appeared and vanished."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 32.85,
+          "longitude": -105.95,
+          "local_time": "1949-05-12 21:22",
+          "timezone": "America/Phoenix",
+          "margin_minutes": 30
+        },
+        "found": {
+          "sun_altitude_degrees": -26.5,
+          "moon_and_planets": [
+            {
+              "name": "Moon",
+              "visible_from": "1949-05-12 20:52:00",
+              "visible_until": "1949-05-12 21:52:00",
+              "direction": "SE to SE",
+              "altitude_degrees": [
+                12,
+                21
+              ],
+              "magnitude": null
+            },
+            {
+              "name": "Saturn",
+              "visible_from": "1949-05-12 20:52:00",
+              "visible_until": "1949-05-12 21:52:00",
+              "direction": "SW to W",
+              "altitude_degrees": [
+                56,
+                44
+              ],
+              "magnitude": 0.6
+            }
+          ],
+          "bright_stars": [
+            {
+              "name": "Arcturus",
+              "visible_from": "1949-05-12 20:52:00",
+              "visible_until": "1949-05-12 21:52:00",
+              "direction": "E to SE",
+              "altitude_degrees": [
+                60,
+                71
+              ],
+              "magnitude": -0.1
+            },
+            {
+              "name": "Vega",
+              "visible_from": "1949-05-12 20:52:00",
+              "visible_until": "1949-05-12 21:52:00",
+              "direction": "NE to NE",
+              "altitude_degrees": [
+                16,
+                26
+              ],
+              "magnitude": 0.0
+            },
+            {
+              "name": "Capella",
+              "visible_from": "1949-05-12 20:52:00",
+              "visible_until": "1949-05-12 21:52:00",
+              "direction": "NW to NW",
+              "altitude_degrees": [
+                14,
+                6
+              ],
+              "magnitude": 0.1
+            },
+            {
+              "name": "Procyon",
+              "visible_from": "1949-05-12 20:52:00",
+              "visible_until": "1949-05-12 21:52:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                21,
+                8
+              ],
+              "magnitude": 0.4
+            },
+            {
+              "name": "Spica",
+              "visible_from": "1949-05-12 20:52:00",
+              "visible_until": "1949-05-12 21:52:00",
+              "direction": "SE to S",
+              "altitude_degrees": [
+                43,
+                46
+              ],
+              "magnitude": 1.0
+            },
+            {
+              "name": "Antares",
+              "visible_from": "1949-05-12 20:52:00",
+              "visible_until": "1949-05-12 21:52:00",
+              "direction": "SE to SE",
+              "altitude_degrees": [
+                5,
+                15
+              ],
+              "magnitude": 1.1
+            },
+            {
+              "name": "Pollux",
+              "visible_from": "1949-05-12 20:52:00",
+              "visible_until": "1949-05-12 21:52:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                33,
+                21
+              ],
+              "magnitude": 1.2
+            },
+            {
+              "name": "Deneb",
+              "visible_from": "1949-05-12 21:21:00",
+              "visible_until": "1949-05-12 21:52:00",
+              "direction": "NE to NE",
+              "altitude_degrees": [
+                5,
+                9
+              ],
+              "magnitude": 1.2
+            },
+            {
+              "name": "Regulus",
+              "visible_from": "1949-05-12 20:52:00",
+              "visible_until": "1949-05-12 21:52:00",
+              "direction": "SW to W",
+              "altitude_degrees": [
+                55,
+                43
+              ],
+              "magnitude": 1.4
+            }
+          ],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001589
+  },
+  {
+    "id": "1948-09-6387409",
+    "group": "star or planet",
+    "expected": "Venus",
+    "correct": true,
+    "verdict": "identified",
+    "object": "Venus",
+    "confidence": 50,
+    "summary": "The most likely explanation is Venus, which was bright, high in the sky, and visible in daylight in the right part of the sky that morning. The witness's report of fast movement does not match Venus, which barely moves over a few minutes.",
+    "evidence": [
+      "Venus was up at about 67 to 69 degrees above the horizon in the south to southwest, which fits the 'very high' object the witness described.",
+      "Venus was very bright (magnitude -4.2), which can look like a white or silver disc in daylight.",
+      "The Moon was much lower in the west (9 to 17 degrees), so it fits the description less well."
+    ],
+    "ruled_out": [
+      {
+        "object": "Moon",
+        "reason": "It was low in the west at 9 to 17 degrees, not very high, so it does not fit the witness's description of a high object."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 35.687,
+          "longitude": -105.938,
+          "local_time": "1948-09-23 09:37",
+          "timezone": "America/Denver",
+          "margin_minutes": 20
+        },
+        "found": {
+          "sun_altitude_degrees": 41.7,
+          "moon_and_planets": [
+            {
+              "name": "Moon",
+              "visible_from": "1948-09-23 09:17:00",
+              "visible_until": "1948-09-23 09:57:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                17,
+                9
+              ],
+              "magnitude": null
+            },
+            {
+              "name": "Venus",
+              "visible_from": "1948-09-23 09:17:00",
+              "visible_until": "1948-09-23 09:57:00",
+              "direction": "S to SW",
+              "altitude_degrees": [
+                69,
+                67
+              ],
+              "magnitude": -4.2
+            }
+          ],
+          "bright_stars": [],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.00118
+  },
+  {
+    "id": "1949-05-6310699",
+    "group": "star or planet",
+    "expected": "Moon",
+    "correct": false,
+    "verdict": "unchecked",
+    "object": "balloon",
+    "confidence": 30,
+    "summary": "Nothing the tool covers matches this sighting. The Moon was already setting low in the northwest and Saturn drifted steadily down, so neither rose to 20 degrees, and the likeliest ordinary cause is a balloon, though that is a weak guess.",
+    "evidence": [
+      "At about midnight the Moon was low in the northwest (about 9 to 5 degrees) and set before 23:53, so it could not have risen to 20 degrees.",
+      "Saturn sat steadily in the west (about 37 to 24 degrees) and stayed up past 00:30, so it could not have dropped below the horizon during the 15 minutes.",
+      "A balloon can drift or hang for minutes, look shiny, and appear to change size and wobble, which fits the witness's description better than any object the tool lists."
+    ],
+    "ruled_out": [
+      {
+        "object": "Moon",
+        "reason": "It was already setting low in the northwest and never rose to 20 degrees during the window."
+      },
+      {
+        "object": "Saturn",
+        "reason": "It was steady and high in the west and did not rise or wobble, so it does not match the described movement."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 28.05,
+          "longitude": -82.45,
+          "local_time": "1949-05-04 00:00",
+          "timezone": "Etc/GMT+5",
+          "margin_minutes": 30
+        },
+        "found": {
+          "sun_altitude_degrees": -45.6,
+          "moon_and_planets": [
+            {
+              "name": "Moon",
+              "visible_from": "1949-05-03 23:30:00",
+              "visible_until": "1949-05-03 23:53:00",
+              "direction": "NW to NW",
+              "altitude_degrees": [
+                9,
+                5
+              ],
+              "magnitude": null
+            },
+            {
+              "name": "Saturn",
+              "visible_from": "1949-05-03 23:30:00",
+              "visible_until": "1949-05-04 00:30:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                37,
+                24
+              ],
+              "magnitude": 0.6
+            }
+          ],
+          "bright_stars": [
+            {
+              "name": "Arcturus",
+              "visible_from": "1949-05-03 23:30:00",
+              "visible_until": "1949-05-04 00:30:00",
+              "direction": "SE to SW",
+              "altitude_degrees": [
+                80,
+                78
+              ],
+              "magnitude": -0.1
+            },
+            {
+              "name": "Vega",
+              "visible_from": "1949-05-03 23:30:00",
+              "visible_until": "1949-05-04 00:30:00",
+              "direction": "NE to NE",
+              "altitude_degrees": [
+                30,
+                42
+              ],
+              "magnitude": 0.0
+            },
+            {
+              "name": "Altair",
+              "visible_from": "1949-05-03 23:36:00",
+              "visible_until": "1949-05-04 00:30:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                5,
+                17
+              ],
+              "magnitude": 0.8
+            },
+            {
+              "name": "Spica",
+              "visible_from": "1949-05-03 23:30:00",
+              "visible_until": "1949-05-04 00:30:00",
+              "direction": "S to SW",
+              "altitude_degrees": [
+                51,
+                46
+              ],
+              "magnitude": 1.0
+            },
+            {
+              "name": "Antares",
+              "visible_from": "1949-05-03 23:30:00",
+              "visible_until": "1949-05-04 00:30:00",
+              "direction": "SE to SE",
+              "altitude_degrees": [
+                24,
+                31
+              ],
+              "magnitude": 1.1
+            },
+            {
+              "name": "Pollux",
+              "visible_from": "1949-05-03 23:30:00",
+              "visible_until": "1949-05-04 00:04:00",
+              "direction": "NW to NW",
+              "altitude_degrees": [
+                12,
+                5
+              ],
+              "magnitude": 1.2
+            },
+            {
+              "name": "Deneb",
+              "visible_from": "1949-05-03 23:30:00",
+              "visible_until": "1949-05-04 00:30:00",
+              "direction": "NE to NE",
+              "altitude_degrees": [
+                11,
+                21
+              ],
+              "magnitude": 1.2
+            },
+            {
+              "name": "Regulus",
+              "visible_from": "1949-05-03 23:30:00",
+              "visible_until": "1949-05-04 00:30:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                36,
+                23
+              ],
+              "magnitude": 1.4
+            }
+          ],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001628
+  },
+  {
+    "id": "1949-02-6792543",
+    "group": "star or planet",
+    "expected": "any star or planet",
+    "correct": false,
+    "verdict": "unchecked",
+    "object": "balloon",
+    "confidence": 30,
+    "summary": "Nothing check_sky covers fits this report. The most likely ordinary cause is a balloon catching sunlight before dawn, though a fireball or a burning object of some kind is also possible.",
+    "evidence": [
+      "The sun was about 8 degrees below the horizon at 6:55 AM, so the red glow was not a sunrise, but a high object can still catch light and turn red at dawn.",
+      "The object hung in one place for about three minutes and did not seem to move, which fits a balloon better than a meteor, which lasts seconds.",
+      "The check_sky results show nothing bright in the northwest at that time: Pollux was low there but is a steady white star that was gone by 6:29, and Jupiter was in the southeast."
+    ],
+    "ruled_out": [
+      {
+        "object": "Pollux",
+        "reason": "It was low in the northwest, the one direction that matches, but it is a steady white star, not a red ball, and it was gone by about 6:29 AM."
+      },
+      {
+        "object": "Jupiter",
+        "reason": "It was bright enough to notice, but it was in the southeast, not the northwest where the witness looked."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 48.58,
+          "longitude": -58.67,
+          "local_time": "1949-02-11 06:55",
+          "timezone": "America/St_Johns",
+          "margin_minutes": 30
+        },
+        "found": {
+          "sun_altitude_degrees": -7.9,
+          "moon_and_planets": [
+            {
+              "name": "Jupiter",
+              "visible_from": "1949-02-11 06:54:00",
+              "visible_until": "1949-02-11 07:06:00",
+              "direction": "SE to SE",
+              "altitude_degrees": [
+                5,
+                7
+              ],
+              "magnitude": -1.9
+            },
+            {
+              "name": "Saturn",
+              "visible_from": "1949-02-11 06:25:00",
+              "visible_until": "1949-02-11 07:06:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                19,
+                12
+              ],
+              "magnitude": 0.3
+            }
+          ],
+          "bright_stars": [
+            {
+              "name": "Arcturus",
+              "visible_from": "1949-02-11 06:25:00",
+              "visible_until": "1949-02-11 07:06:00",
+              "direction": "SW to SW",
+              "altitude_degrees": [
+                57,
+                53
+              ],
+              "magnitude": -0.1
+            },
+            {
+              "name": "Vega",
+              "visible_from": "1949-02-11 06:25:00",
+              "visible_until": "1949-02-11 07:06:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                55,
+                62
+              ],
+              "magnitude": 0.0
+            },
+            {
+              "name": "Capella",
+              "visible_from": "1949-02-11 06:25:00",
+              "visible_until": "1949-02-11 07:06:00",
+              "direction": "N to N",
+              "altitude_degrees": [
+                7,
+                6
+              ],
+              "magnitude": 0.1
+            },
+            {
+              "name": "Altair",
+              "visible_from": "1949-02-11 06:25:00",
+              "visible_until": "1949-02-11 07:06:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                22,
+                29
+              ],
+              "magnitude": 0.8
+            },
+            {
+              "name": "Spica",
+              "visible_from": "1949-02-11 06:25:00",
+              "visible_until": "1949-02-11 07:06:00",
+              "direction": "SW to SW",
+              "altitude_degrees": [
+                25,
+                20
+              ],
+              "magnitude": 1.0
+            },
+            {
+              "name": "Antares",
+              "visible_from": "1949-02-11 06:25:00",
+              "visible_until": "1949-02-11 06:29:00",
+              "direction": "S to S",
+              "altitude_degrees": [
+                14,
+                14
+              ],
+              "magnitude": 1.1
+            },
+            {
+              "name": "Pollux",
+              "visible_from": "1949-02-11 06:25:00",
+              "visible_until": "1949-02-11 06:29:00",
+              "direction": "NW to NW",
+              "altitude_degrees": [
+                6,
+                5
+              ],
+              "magnitude": 1.2
+            },
+            {
+              "name": "Deneb",
+              "visible_from": "1949-02-11 06:25:00",
+              "visible_until": "1949-02-11 06:29:00",
+              "direction": "NE to NE",
+              "altitude_degrees": [
+                39,
+                39
+              ],
+              "magnitude": 1.2
+            },
+            {
+              "name": "Regulus",
+              "visible_from": "1949-02-11 06:25:00",
+              "visible_until": "1949-02-11 06:29:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                16,
+                15
+              ],
+              "magnitude": 1.4
+            }
+          ],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001433
+  },
+  {
+    "id": "1948-08-6387282",
+    "group": "star or planet",
+    "expected": "Venus",
+    "correct": true,
+    "verdict": "identified",
+    "object": "Venus",
+    "confidence": 72,
+    "summary": "The sighting was most likely Venus, which was bright in the daytime sky that morning in the south-to-west direction the witness described. Its slow, steady westward drift over the two hours also matches what the witness saw.",
+    "evidence": [
+      "check_sky shows Venus at magnitude -4.6, high in the daytime sky from about 8:50 to 12:50 AM, moving from the south to the west.",
+      "The witness's sense of a still object slowly drifting southwest over about two hours fits Venus's apparent motion across the sky.",
+      "A bright, silver-looking point in daylight is a typical way Venus is mistaken for a craft; the 30,000 to 40,000 foot estimate can't be checked and is unreliable."
+    ],
+    "ruled_out": [
+      {
+        "object": "Moon",
+        "reason": "check_sky lists no Moon in that window, so it doesn't account for the report."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 37.9,
+          "longitude": -85.96,
+          "local_time": "1948-08-19 10:50",
+          "timezone": "America/Kentucky/Louisville",
+          "margin_minutes": 120
+        },
+        "found": {
+          "sun_altitude_degrees": 61.7,
+          "moon_and_planets": [
+            {
+              "name": "Venus",
+              "visible_from": "1948-08-19 08:50:00",
+              "visible_until": "1948-08-19 12:50:00",
+              "direction": "S to W",
+              "altitude_degrees": [
+                71,
+                33
+              ],
+              "magnitude": -4.6
+            }
+          ],
+          "bright_stars": [],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001133
+  },
+  {
+    "id": "1948-07-6387129",
+    "group": "star or planet",
+    "expected": "Venus",
+    "correct": false,
+    "verdict": "identified",
+    "object": "Moon",
+    "confidence": 45,
+    "summary": "The most likely explanation is the Moon, which was high in the east to southeast from 3:00 to 5:00 that morning and would look almost still over a few minutes. The report is vague about the Moon's brightness, and the on-and-off viewing could be clouds, so this is only a moderate match.",
+    "evidence": [
+      "The Moon was up at 30 to 50 degrees altitude in the east to southeast for the whole window, which fits a round light hovering in that part of the sky.",
+      "Over the 5 to 20 minutes described, the Moon would barely shift, matching the witness's 'hardly moved'.",
+      "The tool does not report the Moon's phase or brightness, so the 'intense yellow' colour and 'basketball' size cannot be confirmed; the witness's size estimate is not a reliable measure."
+    ],
+    "ruled_out": [
+      {
+        "object": "Venus",
+        "reason": "Venus was too low to see before about 4:25 and only reached 5 to 11 degrees altitude by 5:00, so it does not fit a light that was seen from 4:00 and stayed high for 20 minutes."
+      },
+      {
+        "object": "Aircraft",
+        "reason": "The witness heard a plane before seeing the light, but an aircraft would not hover in one spot for about 20 minutes, so it does not explain the long hovering sighting."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 39.92,
+          "longitude": -83.81,
+          "local_time": "1948-07-28 04:00",
+          "timezone": "America/New_York",
+          "margin_minutes": 60
+        },
+        "found": {
+          "sun_altitude_degrees": -22.8,
+          "moon_and_planets": [
+            {
+              "name": "Moon",
+              "visible_from": "1948-07-28 03:00:00",
+              "visible_until": "1948-07-28 05:00:00",
+              "direction": "E to SE",
+              "altitude_degrees": [
+                30,
+                50
+              ],
+              "magnitude": null
+            },
+            {
+              "name": "Venus",
+              "visible_from": "1948-07-28 04:25:00",
+              "visible_until": "1948-07-28 05:00:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                5,
+                11
+              ],
+              "magnitude": -4.7
+            }
+          ],
+          "bright_stars": [
+            {
+              "name": "Vega",
+              "visible_from": "1948-07-28 03:00:00",
+              "visible_until": "1948-07-28 05:00:00",
+              "direction": "W to NW",
+              "altitude_degrees": [
+                53,
+                31
+              ],
+              "magnitude": 0.0
+            },
+            {
+              "name": "Capella",
+              "visible_from": "1948-07-28 03:00:00",
+              "visible_until": "1948-07-28 05:00:00",
+              "direction": "NE to NE",
+              "altitude_degrees": [
+                16,
+                33
+              ],
+              "magnitude": 0.1
+            },
+            {
+              "name": "Altair",
+              "visible_from": "1948-07-28 03:00:00",
+              "visible_until": "1948-07-28 05:00:00",
+              "direction": "SW to W",
+              "altitude_degrees": [
+                49,
+                28
+              ],
+              "magnitude": 0.8
+            },
+            {
+              "name": "Aldebaran",
+              "visible_from": "1948-07-28 03:16:00",
+              "visible_until": "1948-07-28 05:00:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                5,
+                25
+              ],
+              "magnitude": 0.9
+            },
+            {
+              "name": "Fomalhaut",
+              "visible_from": "1948-07-28 03:00:00",
+              "visible_until": "1948-07-28 05:00:00",
+              "direction": "S to S",
+              "altitude_degrees": [
+                19,
+                19
+              ],
+              "magnitude": 1.2
+            },
+            {
+              "name": "Deneb",
+              "visible_from": "1948-07-28 03:00:00",
+              "visible_until": "1948-07-28 05:00:00",
+              "direction": "NW to NW",
+              "altitude_degrees": [
+                76,
+                55
+              ],
+              "magnitude": 1.2
+            }
+          ],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001425
+  },
+  {
+    "id": "1949-02-6791852",
+    "group": "star or planet",
+    "expected": "any star or planet",
+    "correct": true,
+    "verdict": "identified",
+    "object": "Sirius",
+    "confidence": 50,
+    "summary": "The object was most likely Sirius, the bright star low in the southwest, which was near the witness's direction and height and was setting during the sighting. The fit is only partial because the star would have dropped out of view before the witness said it vanished.",
+    "evidence": [
+      "check_sky puts Sirius in the south-west at about 5 to 8 degrees up between 1:40 and 1:56 AM, close to the witness's 242.5 degrees and 3.6 degrees.",
+      "A low bright star can twinkle hard and flash red, yellow, and green, which matches the color flashing seen through binoculars.",
+      "Sirius is far brighter than most stars (magnitude -1.4), which fits the report of something much brighter than a star."
+    ],
+    "ruled_out": [
+      {
+        "object": "Saturn",
+        "reason": "It was high in the south at about 60 degrees up, far from the reported low southwest position."
+      },
+      {
+        "object": "Venus",
+        "reason": "check_sky did not list Venus in the sky at that time, so it cannot explain the sighting."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 37.9,
+          "longitude": -85.96,
+          "local_time": "1949-02-07 02:00",
+          "timezone": "America/Chicago",
+          "margin_minutes": 20
+        },
+        "found": {
+          "sun_altitude_degrees": -54.9,
+          "moon_and_planets": [
+            {
+              "name": "Saturn",
+              "visible_from": "1949-02-07 01:40:00",
+              "visible_until": "1949-02-07 02:20:00",
+              "direction": "S to SW",
+              "altitude_degrees": [
+                62,
+                58
+              ],
+              "magnitude": 0.3
+            }
+          ],
+          "bright_stars": [
+            {
+              "name": "Sirius",
+              "visible_from": "1949-02-07 01:40:00",
+              "visible_until": "1949-02-07 01:56:00",
+              "direction": "SW to SW",
+              "altitude_degrees": [
+                8,
+                5
+              ],
+              "magnitude": -1.4
+            },
+            {
+              "name": "Arcturus",
+              "visible_from": "1949-02-07 01:40:00",
+              "visible_until": "1949-02-07 02:20:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                45,
+                53
+              ],
+              "magnitude": -0.1
+            },
+            {
+              "name": "Vega",
+              "visible_from": "1949-02-07 01:40:00",
+              "visible_until": "1949-02-07 02:20:00",
+              "direction": "NE to NE",
+              "altitude_degrees": [
+                8,
+                14
+              ],
+              "magnitude": 0.0
+            },
+            {
+              "name": "Capella",
+              "visible_from": "1949-02-07 01:40:00",
+              "visible_until": "1949-02-07 02:20:00",
+              "direction": "NW to NW",
+              "altitude_degrees": [
+                27,
+                21
+              ],
+              "magnitude": 0.1
+            },
+            {
+              "name": "Procyon",
+              "visible_from": "1949-02-07 01:40:00",
+              "visible_until": "1949-02-07 02:20:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                33,
+                25
+              ],
+              "magnitude": 0.4
+            },
+            {
+              "name": "Betelgeuse",
+              "visible_from": "1949-02-07 01:40:00",
+              "visible_until": "1949-02-07 02:20:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                14,
+                6
+              ],
+              "magnitude": 0.5
+            },
+            {
+              "name": "Spica",
+              "visible_from": "1949-02-07 01:40:00",
+              "visible_until": "1949-02-07 02:20:00",
+              "direction": "SE to SE",
+              "altitude_degrees": [
+                32,
+                36
+              ],
+              "magnitude": 1.0
+            },
+            {
+              "name": "Pollux",
+              "visible_from": "1949-02-07 01:40:00",
+              "visible_until": "1949-02-07 02:20:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                47,
+                39
+              ],
+              "magnitude": 1.2
+            },
+            {
+              "name": "Regulus",
+              "visible_from": "1949-02-07 01:40:00",
+              "visible_until": "1949-02-07 02:20:00",
+              "direction": "SW to SW",
+              "altitude_degrees": [
+                61,
+                56
+              ],
+              "magnitude": 1.4
+            }
+          ],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001847
+  },
+  {
+    "id": "1949-07-6309605",
+    "group": "meteor",
+    "expected": "meteor",
+    "correct": false,
+    "verdict": "unchecked",
+    "object": "aircraft",
+    "confidence": 45,
+    "summary": "Nothing check_sky covers fits a silver object that moved steadily west for about five seconds in daylight. The most likely ordinary cause is a distant aircraft catching the sunlight, though a daytime meteor is possible.",
+    "evidence": [
+      "The witness describes a steady, straight path west for about five seconds, which fits a moving object like an aircraft better than a fixed planet or the Moon.",
+      "At 2:30 PM the tool lists only the Moon (low in the east to southeast) and Venus (high in the south). Neither moves across the sky in seconds.",
+      "No sound and no trail, which fits a distant aircraft too far away to hear, though a meteor would also make no sound."
+    ],
+    "ruled_out": [
+      {
+        "object": "Venus",
+        "reason": "It was high in the south and does not move across the sky, so it cannot account for an object flying west for five seconds."
+      },
+      {
+        "object": "Moon",
+        "reason": "It was low in the east to southeast and does not move visibly in a few seconds."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 48.6,
+          "longitude": -93.4,
+          "local_time": "1949-07-01 14:30",
+          "timezone": "America/Winnipeg",
+          "margin_minutes": 30
+        },
+        "found": {
+          "sun_altitude_degrees": 60.7,
+          "moon_and_planets": [
+            {
+              "name": "Moon",
+              "visible_from": "1949-07-01 14:00:00",
+              "visible_until": "1949-07-01 15:00:00",
+              "direction": "E to SE",
+              "altitude_degrees": [
+                24,
+                32
+              ],
+              "magnitude": null
+            },
+            {
+              "name": "Venus",
+              "visible_from": "1949-07-01 14:00:00",
+              "visible_until": "1949-07-01 15:00:00",
+              "direction": "S to S",
+              "altitude_degrees": [
+                62,
+                63
+              ],
+              "magnitude": -3.9
+            }
+          ],
+          "bright_stars": [],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001352
+  },
+  {
+    "id": "1948-04-9670340",
+    "group": "meteor",
+    "expected": "meteor",
+    "correct": false,
+    "verdict": "unchecked",
+    "object": "aircraft",
+    "confidence": 45,
+    "summary": "Nothing the sky check covers fits this 1948 sighting. The steady, long, sound-free path with vapor streaks sounds most like an aircraft, probably at high altitude, but the tool can't check aircraft.",
+    "evidence": [
+      "The only bright object the tool lists at that time is Venus, but it sits high in the southeast (about 63 to 72 degrees up), while the witness saw the object a little south of west.",
+      "The witness describes a white, clearly outlined object with vapor streaks trailing above it, moving steadily southwest for at least ten minutes, which fits an aircraft's contrail-like trail better than a planet or star.",
+      "No bright stars were listed, and the Moon did not appear in the results, so no star or Moon explains a slow-moving object that lasted for minutes."
+    ],
+    "ruled_out": [
+      {
+        "object": "Venus",
+        "reason": "It was in the southeast and high up, not west-southwest, and it doesn't leave vapor streaks or drift away over ten minutes."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 40.3,
+          "longitude": -83.07,
+          "local_time": "1948-04-08 14:20",
+          "timezone": "America/New_York",
+          "margin_minutes": 30
+        },
+        "found": {
+          "sun_altitude_degrees": 49.4,
+          "moon_and_planets": [
+            {
+              "name": "Venus",
+              "visible_from": "1948-04-08 13:50:00",
+              "visible_until": "1948-04-08 14:50:00",
+              "direction": "SE to SE",
+              "altitude_degrees": [
+                63,
+                72
+              ],
+              "magnitude": -4.4
+            }
+          ],
+          "bright_stars": [],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001113
+  },
+  {
+    "id": "1949-03-6792792",
+    "group": "meteor",
+    "expected": "meteor",
+    "correct": true,
+    "verdict": "unchecked",
+    "object": "meteor",
+    "confidence": 35,
+    "summary": "Nothing the tool covers fits a single brief flash, so the best ordinary guess is a meteor, though the report's lack of movement makes that uncertain. The bright star Vega was in roughly the right spot, but stars don't flash once like a camera bulb.",
+    "evidence": [
+      "The witness describes one brief flash with no sound, trail, or movement, which fits a meteor coming almost straight toward the observer.",
+      "At 1:15 AM, Vega sat low in the northeast at about 5 to 15 degrees, close to the witness's description, and it is blue-white.",
+      "No planet or bright star in the check showed a one-time flash, and none stayed put in a way that would make a single burst."
+    ],
+    "ruled_out": [
+      {
+        "object": "Vega",
+        "reason": "It was in the right direction and height and is blue-white, but a steady star does not give one camera-like flash, and the witness said it went off once."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 31.12,
+          "longitude": -97.73,
+          "local_time": "1949-03-07 01:15",
+          "timezone": "America/Chicago",
+          "margin_minutes": 30
+        },
+        "found": {
+          "sun_altitude_degrees": -63.1,
+          "moon_and_planets": [
+            {
+              "name": "Saturn",
+              "visible_from": "1949-03-07 00:45:00",
+              "visible_until": "1949-03-07 01:45:00",
+              "direction": "SW to SW",
+              "altitude_degrees": [
+                67,
+                58
+              ],
+              "magnitude": 0.3
+            }
+          ],
+          "bright_stars": [
+            {
+              "name": "Sirius",
+              "visible_from": "1949-03-07 00:45:00",
+              "visible_until": "1949-03-07 01:08:00",
+              "direction": "SW to SW",
+              "altitude_degrees": [
+                10,
+                5
+              ],
+              "magnitude": -1.4
+            },
+            {
+              "name": "Arcturus",
+              "visible_from": "1949-03-07 00:45:00",
+              "visible_until": "1949-03-07 01:45:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                48,
+                61
+              ],
+              "magnitude": -0.1
+            },
+            {
+              "name": "Vega",
+              "visible_from": "1949-03-07 00:45:00",
+              "visible_until": "1949-03-07 01:45:00",
+              "direction": "NE to NE",
+              "altitude_degrees": [
+                5,
+                15
+              ],
+              "magnitude": 0.0
+            },
+            {
+              "name": "Capella",
+              "visible_from": "1949-03-07 00:45:00",
+              "visible_until": "1949-03-07 01:45:00",
+              "direction": "NW to NW",
+              "altitude_degrees": [
+                22,
+                13
+              ],
+              "magnitude": 0.1
+            },
+            {
+              "name": "Procyon",
+              "visible_from": "1949-03-07 00:45:00",
+              "visible_until": "1949-03-07 01:45:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                33,
+                21
+              ],
+              "magnitude": 0.4
+            },
+            {
+              "name": "Betelgeuse",
+              "visible_from": "1949-03-07 00:45:00",
+              "visible_until": "1949-03-07 01:18:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                12,
+                5
+              ],
+              "magnitude": 0.5
+            },
+            {
+              "name": "Spica",
+              "visible_from": "1949-03-07 00:45:00",
+              "visible_until": "1949-03-07 01:45:00",
+              "direction": "SE to SE",
+              "altitude_degrees": [
+                38,
+                45
+              ],
+              "magnitude": 1.0
+            },
+            {
+              "name": "Antares",
+              "visible_from": "1949-03-07 01:36:00",
+              "visible_until": "1949-03-07 01:45:00",
+              "direction": "SE to SE",
+              "altitude_degrees": [
+                5,
+                7
+              ],
+              "magnitude": 1.1
+            },
+            {
+              "name": "Pollux",
+              "visible_from": "1949-03-07 00:45:00",
+              "visible_until": "1949-03-07 01:45:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                45,
+                32
+              ],
+              "magnitude": 1.2
+            },
+            {
+              "name": "Regulus",
+              "visible_from": "1949-03-07 00:45:00",
+              "visible_until": "1949-03-07 01:45:00",
+              "direction": "SW to SW",
+              "altitude_degrees": [
+                66,
+                55
+              ],
+              "magnitude": 1.4
+            }
+          ],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001233
+  },
+  {
+    "id": "1949-07-6310320",
+    "group": "meteor",
+    "expected": "meteor",
+    "correct": false,
+    "verdict": "unchecked",
+    "object": "aircraft",
+    "confidence": 55,
+    "summary": "Nothing the tool covers fits a fast, moving object seen for seconds. The most likely cause is an aircraft flashing mirror-like in afternoon sunlight, which the tool does not cover.",
+    "evidence": [
+      "The only bright object the tool lists in that part of the sky is Venus, which stays nearly still, so it cannot explain an object that moved fast northeast.",
+      "A mirror-like flash that wobbles and crosses the sky in seconds matches sunlight glinting off a moving aircraft.",
+      "The witness saw it next to two jets, so an aircraft is the ordinary explanation, though their size and speed estimates are unreliable."
+    ],
+    "ruled_out": [
+      {
+        "object": "Venus",
+        "reason": "Venus was high in the south to southwest at about 67 to 68 degrees, and it stays nearly still, so it does not fit an object that streaked northeast and wobbled."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 38.58,
+          "longitude": -121.49,
+          "local_time": "1949-07-15 14:20",
+          "timezone": "America/Los_Angeles",
+          "margin_minutes": 10
+        },
+        "found": {
+          "sun_altitude_degrees": 57.6,
+          "moon_and_planets": [
+            {
+              "name": "Venus",
+              "visible_from": "1949-07-15 14:10:00",
+              "visible_until": "1949-07-15 14:30:00",
+              "direction": "S to SW",
+              "altitude_degrees": [
+                68,
+                67
+              ],
+              "magnitude": -3.9
+            }
+          ],
+          "bright_stars": [],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001144
+  },
+  {
+    "id": "1949-03-6792807",
+    "group": "balloon",
+    "expected": "balloon",
+    "correct": true,
+    "verdict": "unchecked",
+    "object": "balloon",
+    "confidence": 35,
+    "summary": "Nothing in the sky checked for Tucumcari at 6:13 PM on March 27, 1949 matches the report. The sighting most likely was a balloon, or something high enough to still catch the sunset light, drifting slowly for 15 to 25 minutes.",
+    "evidence": [
+      "No object from check_sky was up at 6:13 PM; the sun had just set and the first bright objects (Sirius, Procyon, Saturn and others) only appear after 6:38 PM, so none fit the time or the orange glow.",
+      "The witness describes a slow drift and swaying lasting 15 to 25 minutes, which fits a balloon better than any star or planet that the tool covers.",
+      "A high object can stay lit by sunlight after the ground has darkened, which can make it look orange and glowing at dusk."
+    ],
+    "ruled_out": [
+      {
+        "object": "Sirius",
+        "reason": "It is a steady white star that was only up after 6:38 PM, not at the time of the sighting, and it does not look like a pencil or kite tail."
+      },
+      {
+        "object": "Procyon",
+        "reason": "It is a faint, steady white star that was only up after 6:38 PM, so it does not fit the 6:13 PM time or the orange glowing shape."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 35.17,
+          "longitude": -103.72,
+          "local_time": "1949-03-27 18:13",
+          "timezone": "America/Denver",
+          "margin_minutes": 30
+        },
+        "found": {
+          "sun_altitude_degrees": -1.0,
+          "moon_and_planets": [
+            {
+              "name": "Saturn",
+              "visible_from": "1949-03-27 18:38:00",
+              "visible_until": "1949-03-27 18:43:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                42,
+                43
+              ],
+              "magnitude": 0.4
+            }
+          ],
+          "bright_stars": [
+            {
+              "name": "Sirius",
+              "visible_from": "1949-03-27 18:38:00",
+              "visible_until": "1949-03-27 18:43:00",
+              "direction": "S to S",
+              "altitude_degrees": [
+                38,
+                38
+              ],
+              "magnitude": -1.4
+            },
+            {
+              "name": "Capella",
+              "visible_from": "1949-03-27 18:38:00",
+              "visible_until": "1949-03-27 18:43:00",
+              "direction": "NW to NW",
+              "altitude_degrees": [
+                66,
+                66
+              ],
+              "magnitude": 0.1
+            },
+            {
+              "name": "Rigel",
+              "visible_from": "1949-03-27 18:38:00",
+              "visible_until": "1949-03-27 18:43:00",
+              "direction": "SW to SW",
+              "altitude_degrees": [
+                39,
+                39
+              ],
+              "magnitude": 0.2
+            },
+            {
+              "name": "Procyon",
+              "visible_from": "1949-03-27 18:38:00",
+              "visible_until": "1949-03-27 18:43:00",
+              "direction": "S to S",
+              "altitude_degrees": [
+                59,
+                60
+              ],
+              "magnitude": 0.4
+            },
+            {
+              "name": "Betelgeuse",
+              "visible_from": "1949-03-27 18:38:00",
+              "visible_until": "1949-03-27 18:43:00",
+              "direction": "SW to SW",
+              "altitude_degrees": [
+                58,
+                57
+              ],
+              "magnitude": 0.5
+            },
+            {
+              "name": "Aldebaran",
+              "visible_from": "1949-03-27 18:38:00",
+              "visible_until": "1949-03-27 18:43:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                52,
+                51
+              ],
+              "magnitude": 0.9
+            }
+          ],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001435
+  },
+  {
+    "id": "1948-xx-6387324",
+    "group": "balloon",
+    "expected": "balloon",
+    "correct": true,
+    "verdict": "unchecked",
+    "object": "balloon",
+    "confidence": 40,
+    "summary": "Nothing the sky tool covers was up at that time, so this is not a Moon, planet, or bright star. The slow drift, long duration, and shape changes best fit a balloon, though the smoke trail and see-through center do not fit well.",
+    "evidence": [
+      "The check_sky tool found no Moon, planets, or bright stars near 7:50 PM on August 2, 1948 in Columbus, and the Sun was still about 9 degrees above the horizon.",
+      "The witness describes a slow, steady drift at about 15 mph for 10 to 15 minutes, which is typical of a balloon and too slow for an aircraft.",
+      "A round object that seems to change from oblong to round as it turns is consistent with a balloon viewed at changing angles."
+    ],
+    "ruled_out": [
+      {
+        "object": "Venus",
+        "reason": "It is the only bright object that can show in daylight, but check_sky did not list it at that time, so it does not match the report."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 39.9612,
+          "longitude": -82.9988,
+          "local_time": "1948-08-02 19:50",
+          "timezone": "America/New_York",
+          "margin_minutes": 30
+        },
+        "found": {
+          "sun_altitude_degrees": 8.9,
+          "moon_and_planets": [],
+          "bright_stars": [],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001213
+  },
+  {
+    "id": "1949-02-6792516",
+    "group": "balloon",
+    "expected": "balloon",
+    "correct": true,
+    "verdict": "unchecked",
+    "object": "balloon",
+    "confidence": 40,
+    "summary": "Nothing in the sky check fits this report, so it most likely was not a star, planet, or satellite. A balloon catching the low sun is the most ordinary explanation, but the evidence is weak.",
+    "evidence": [
+      "The only object check_sky listed for that time and place was the Moon, and it stayed in the east at about 57 to 63 degrees up, so it did not cross the sky from southeast to northwest.",
+      "The witness describes three separate silver spheres, but only one Moon was up, and no bright stars or planets were listed.",
+      "The silver-to-yellow-to-red color change, lack of sound or trail, and drifting path over about half an hour fit a balloon catching the low sun better than any object check_sky covers."
+    ],
+    "ruled_out": [
+      {
+        "object": "Moon",
+        "reason": "It was up in the east at about the height the witness gave, but it barely moves in half an hour and could not sweep from southeast to northwest or appear as three objects."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 12.5,
+          "longitude": -81.2,
+          "local_time": "1949-02-06 16:45",
+          "timezone": "America/Bogota",
+          "margin_minutes": 15
+        },
+        "found": {
+          "sun_altitude_degrees": 23.0,
+          "moon_and_planets": [
+            {
+              "name": "Moon",
+              "visible_from": "1949-02-06 16:30:00",
+              "visible_until": "1949-02-06 17:00:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                57,
+                63
+              ],
+              "magnitude": null
+            }
+          ],
+          "bright_stars": [],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001418
+  },
+  {
+    "id": "1949-08-6312374",
+    "group": "aircraft",
+    "expected": "aircraft",
+    "correct": true,
+    "verdict": "unchecked",
+    "object": "aircraft",
+    "confidence": 35,
+    "summary": "Venus was the only bright object check_sky lists for that afternoon, but it sat south to southwest and did not move, so it doesn't match the report. The sighting most likely had an ordinary cause the tool doesn't cover, such as a distant aircraft formation or balloons catching sunlight, though the tumbling and linked look is unusual.",
+    "evidence": [
+      "check_sky lists only Venus for 4:15 PM in Dallas, at about 57 to 60 degrees up in the south to southwest, while the witnesses saw the objects travel northwest to southeast.",
+      "Venus holds a fixed spot in the sky, while the report describes four objects moving in a line for three to five minutes.",
+      "The report describes four flat, silver-and-gray discs in a line with no sound, which could fit a group of distant aircraft or balloons in sunlight, though the tumbling and apparent linking are not typical of either."
+    ],
+    "ruled_out": [
+      {
+        "object": "Venus",
+        "reason": "It was visible in the daytime, but it was in the south to southwest and stayed still, while the witnesses saw four moving objects going northwest to southeast."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 32.78,
+          "longitude": -96.8,
+          "local_time": "1949-08-15 16:15",
+          "timezone": "America/Chicago",
+          "margin_minutes": 15
+        },
+        "found": {
+          "sun_altitude_degrees": 48.3,
+          "moon_and_planets": [
+            {
+              "name": "Venus",
+              "visible_from": "1949-08-15 16:00:00",
+              "visible_until": "1949-08-15 16:30:00",
+              "direction": "S to SW",
+              "altitude_degrees": [
+                60,
+                57
+              ],
+              "magnitude": -3.9
+            }
+          ],
+          "bright_stars": [],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001363
+  },
+  {
+    "id": "1949-07-6310406",
+    "group": "aircraft",
+    "expected": "aircraft",
+    "correct": true,
+    "verdict": "unchecked",
+    "object": "aircraft",
+    "confidence": 40,
+    "summary": "Nothing the tool covers fits a moving object. The only bright point in the right spot, Vega, stays still, so the aircraft explanation is the most likely but unconfirmed.",
+    "evidence": [
+      "Vega was in the northeast at about 48 to 56 degrees up at 8:45 PM, matching the witness's position, but stars do not move across the sky in 30 seconds.",
+      "The witness describes a moving object that went southeast faster than a normal plane and then disappeared behind a building, which no star, planet, or the Moon does.",
+      "Satellites cannot be the cause because none existed in 1949, and the tool did not check them."
+    ],
+    "ruled_out": [
+      {
+        "object": "Vega",
+        "reason": "It is in the right direction and height, but it does not move, and the witness saw movement over about 30 seconds."
+      },
+      {
+        "object": "Jupiter",
+        "reason": "It was low in the southeast at only 5 to 13 degrees up, far lower than the 45 degrees the witness reported."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 29.95,
+          "longitude": -90.07,
+          "local_time": "1949-07-17 20:45",
+          "timezone": "America/Chicago",
+          "margin_minutes": 30
+        },
+        "found": {
+          "sun_altitude_degrees": -9.1,
+          "moon_and_planets": [
+            {
+              "name": "Venus",
+              "visible_from": "1949-07-17 20:15:00",
+              "visible_until": "1949-07-17 21:02:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                15,
+                5
+              ],
+              "magnitude": -3.9
+            },
+            {
+              "name": "Jupiter",
+              "visible_from": "1949-07-17 20:35:00",
+              "visible_until": "1949-07-17 21:15:00",
+              "direction": "SE to SE",
+              "altitude_degrees": [
+                5,
+                13
+              ],
+              "magnitude": -2.8
+            },
+            {
+              "name": "Saturn",
+              "visible_from": "1949-07-17 20:29:00",
+              "visible_until": "1949-07-17 21:15:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                22,
+                12
+              ],
+              "magnitude": 0.8
+            }
+          ],
+          "bright_stars": [
+            {
+              "name": "Arcturus",
+              "visible_from": "1949-07-17 20:29:00",
+              "visible_until": "1949-07-17 21:15:00",
+              "direction": "SW to W",
+              "altitude_degrees": [
+                73,
+                64
+              ],
+              "magnitude": -0.1
+            },
+            {
+              "name": "Vega",
+              "visible_from": "1949-07-17 20:29:00",
+              "visible_until": "1949-07-17 21:15:00",
+              "direction": "NE to NE",
+              "altitude_degrees": [
+                48,
+                56
+              ],
+              "magnitude": 0.0
+            },
+            {
+              "name": "Altair",
+              "visible_from": "1949-07-17 20:29:00",
+              "visible_until": "1949-07-17 21:15:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                22,
+                32
+              ],
+              "magnitude": 0.8
+            },
+            {
+              "name": "Spica",
+              "visible_from": "1949-07-17 20:29:00",
+              "visible_until": "1949-07-17 21:15:00",
+              "direction": "SW to SW",
+              "altitude_degrees": [
+                42,
+                35
+              ],
+              "magnitude": 1.0
+            },
+            {
+              "name": "Antares",
+              "visible_from": "1949-07-17 21:01:00",
+              "visible_until": "1949-07-17 21:15:00",
+              "direction": "S to S",
+              "altitude_degrees": [
+                33,
+                33
+              ],
+              "magnitude": 1.1
+            },
+            {
+              "name": "Deneb",
+              "visible_from": "1949-07-17 21:01:00",
+              "visible_until": "1949-07-17 21:15:00",
+              "direction": "NE to NE",
+              "altitude_degrees": [
+                31,
+                34
+              ],
+              "magnitude": 1.2
+            },
+            {
+              "name": "Regulus",
+              "visible_from": "1949-07-17 21:01:00",
+              "visible_until": "1949-07-17 21:15:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                11,
+                8
+              ],
+              "magnitude": 1.4
+            }
+          ],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001417
+  },
+  {
+    "id": "1949-08-6312653",
+    "group": "aircraft",
+    "expected": "aircraft",
+    "correct": true,
+    "verdict": "unchecked",
+    "object": "aircraft",
+    "confidence": 60,
+    "summary": "Nothing the sky tool covers fits the report. The steady, level, plane-height path and gradual fade point to a distant aircraft catching the afternoon sun.",
+    "evidence": [
+      "The object flew a steady, level path to the north at roughly plane altitude and faded gradually, which fits an aircraft moving away.",
+      "The witness heard no sound, which fits a plane too far away to hear, and the sun was high at about 51 degrees, which fits a shiny disc with no visible detail.",
+      "Venus was in the south-southeast at about 45 to 47 degrees, so it was in the wrong direction and could not have moved north, and the Moon was lower in the west to northwest."
+    ],
+    "ruled_out": [
+      {
+        "object": "Venus",
+        "reason": "It was up at about the right height but to the south-southeast, and it does not move, so it cannot explain an object flying north and fading away."
+      },
+      {
+        "object": "Moon",
+        "reason": "It was in the west to northwest and lower, between about 10 and 30 degrees, so it does not match the height or direction."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 42.9,
+          "longitude": -90.9,
+          "local_time": "1949-08-19 15:00",
+          "timezone": "America/Chicago",
+          "margin_minutes": 60
+        },
+        "found": {
+          "sun_altitude_degrees": 51.2,
+          "moon_and_planets": [
+            {
+              "name": "Moon",
+              "visible_from": "1949-08-19 14:00:00",
+              "visible_until": "1949-08-19 16:00:00",
+              "direction": "W to NW",
+              "altitude_degrees": [
+                30,
+                10
+              ],
+              "magnitude": null
+            },
+            {
+              "name": "Venus",
+              "visible_from": "1949-08-19 14:00:00",
+              "visible_until": "1949-08-19 16:00:00",
+              "direction": "SE to S",
+              "altitude_degrees": [
+                45,
+                47
+              ],
+              "magnitude": -3.9
+            }
+          ],
+          "bright_stars": [],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001263
+  },
+  {
+    "id": "1947-10-9669574",
+    "group": "unidentified",
+    "expected": "unidentified",
+    "correct": false,
+    "verdict": "unchecked",
+    "object": "aircraft",
+    "confidence": 60,
+    "summary": "Nothing that check_sky covers was in a position to explain this daytime sighting, so an ordinary aircraft is the most likely cause, though I could not check aircraft directly. The witnesses describe a steady, straight path at a plausible aircraft speed and altitude.",
+    "evidence": [
+      "At noon on October 14, 1947, the Sun was about 48 degrees up, and check_sky listed no Moon, planets, or bright stars near Cave Creek, Arizona, within an hour of the reported time.",
+      "The object moved in a straight line at a steady speed for 45 to 60 seconds, which fits an aircraft flying a steady path rather than a star, planet, or the Moon.",
+      "Sunlight on a flying-wing-shaped aircraft can look red or dark against a blue sky or cloud, which matches the colour and silhouette the witnesses describe."
+    ],
+    "ruled_out": [
+      {
+        "object": "Venus",
+        "reason": "check_sky did not list Venus in the daytime sky at that time, so it cannot be confirmed as the source."
+      },
+      {
+        "object": "buzzard",
+        "reason": "One witness first thought it was a buzzard but ruled that out, and a bird would not usually keep a straight, steady course at 350 miles per hour."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 33.83,
+          "longitude": -111.95,
+          "local_time": "1947-10-14 12:00",
+          "timezone": "America/Phoenix",
+          "margin_minutes": 60
+        },
+        "found": {
+          "sun_altitude_degrees": 48.0,
+          "moon_and_planets": [],
+          "bright_stars": [],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001238
+  },
+  {
+    "id": "1949-01-6792306",
+    "group": "unidentified",
+    "expected": "unidentified",
+    "correct": true,
+    "verdict": "unexplained",
+    "object": null,
+    "confidence": 45,
+    "summary": "Nothing in the sky that check_sky covers fits this report. The bright objects that were up at 11:20 PM stayed fixed in place, while the witness describes a lit object that bounced, dropped, and climbed for about 25 minutes.",
+    "evidence": [
+      "At 11:20 PM on January 27, 1949, the only visible planet was Saturn, low in the east, and the bright stars were fixed points in the south, southwest, and northwest, so none of them moved or climbed as the witness describes.",
+      "The witness describes a climbing path with sudden drops, bouncing, and red sparks and flames lasting about 25 minutes, and no check_sky object does any of that.",
+      "An ordinary aircraft could explain the lit windows and exhaust flames, but a steady flight path does not explain the bouncing climbs and sudden drops, so this is a weak match."
+    ],
+    "ruled_out": [
+      {
+        "object": "Saturn",
+        "reason": "It was in the east and steady, but it does not move, climb, or leave sparks or flames."
+      },
+      {
+        "object": "Sirius or Canopus",
+        "reason": "These stars were fixed in the south and do not move or change in a way that matches a bouncing, climbing object."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 27.5,
+          "longitude": -82.7,
+          "local_time": "1949-01-27 23:20",
+          "timezone": "America/New_York",
+          "margin_minutes": 45
+        },
+        "found": {
+          "sun_altitude_degrees": -68.7,
+          "moon_and_planets": [
+            {
+              "name": "Saturn",
+              "visible_from": "1949-01-27 22:35:00",
+              "visible_until": "1949-01-28 00:05:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                33,
+                52
+              ],
+              "magnitude": 0.3
+            }
+          ],
+          "bright_stars": [
+            {
+              "name": "Sirius",
+              "visible_from": "1949-01-27 22:35:00",
+              "visible_until": "1949-01-28 00:05:00",
+              "direction": "S to SW",
+              "altitude_degrees": [
+                46,
+                42
+              ],
+              "magnitude": -1.4
+            },
+            {
+              "name": "Canopus",
+              "visible_from": "1949-01-27 22:35:00",
+              "visible_until": "1949-01-28 00:05:00",
+              "direction": "S to S",
+              "altitude_degrees": [
+                10,
+                7
+              ],
+              "magnitude": -0.6
+            },
+            {
+              "name": "Arcturus",
+              "visible_from": "1949-01-27 23:58:00",
+              "visible_until": "1949-01-28 00:05:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                5,
+                7
+              ],
+              "magnitude": -0.1
+            },
+            {
+              "name": "Capella",
+              "visible_from": "1949-01-27 22:35:00",
+              "visible_until": "1949-01-28 00:05:00",
+              "direction": "NW to NW",
+              "altitude_degrees": [
+                66,
+                52
+              ],
+              "magnitude": 0.1
+            },
+            {
+              "name": "Rigel",
+              "visible_from": "1949-01-27 22:35:00",
+              "visible_until": "1949-01-28 00:05:00",
+              "direction": "SW to SW",
+              "altitude_degrees": [
+                49,
+                35
+              ],
+              "magnitude": 0.2
+            },
+            {
+              "name": "Procyon",
+              "visible_from": "1949-01-27 22:35:00",
+              "visible_until": "1949-01-28 00:05:00",
+              "direction": "SE to S",
+              "altitude_degrees": [
+                63,
+                67
+              ],
+              "magnitude": 0.4
+            },
+            {
+              "name": "Betelgeuse",
+              "visible_from": "1949-01-27 22:35:00",
+              "visible_until": "1949-01-28 00:05:00",
+              "direction": "SW to SW",
+              "altitude_degrees": [
+                68,
+                53
+              ],
+              "magnitude": 0.5
+            },
+            {
+              "name": "Aldebaran",
+              "visible_from": "1949-01-27 22:35:00",
+              "visible_until": "1949-01-28 00:05:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                60,
+                40
+              ],
+              "magnitude": 0.9
+            },
+            {
+              "name": "Pollux",
+              "visible_from": "1949-01-27 22:35:00",
+              "visible_until": "1949-01-28 00:05:00",
+              "direction": "E to W",
+              "altitude_degrees": [
+                75,
+                85
+              ],
+              "magnitude": 1.2
+            },
+            {
+              "name": "Regulus",
+              "visible_from": "1949-01-27 22:35:00",
+              "visible_until": "1949-01-28 00:05:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                38,
+                57
+              ],
+              "magnitude": 1.4
+            }
+          ],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001505
+  },
+  {
+    "id": "1948-xx-6387365",
+    "group": "unidentified",
+    "expected": "unidentified",
+    "correct": true,
+    "verdict": "unexplained",
+    "object": null,
+    "confidence": 60,
+    "summary": "Nothing in the sky that night matches this report. The light stopped, jumped, and shot straight up in a way no star, planet, or the Moon could, and an ordinary aircraft would not do that either.",
+    "evidence": [
+      "At 8:15 PM the sky had no bright planet or star low in the south-southeast where the light climbed away; the nearest bright star, Fomalhaut, was due south at about 21 degrees high but does not move.",
+      "The witness describes the light stopping, bouncing, turning to shoot almost straight up, then leveling off and climbing. Stars, planets, and the Moon do not move like this, and check_sky has no satellite data to test.",
+      "The report describes a light that stopped and changed direction abruptly, which does not fit a normal aircraft's steady path, though a distant aircraft with its landing light on remains the closest ordinary cause."
+    ],
+    "ruled_out": [
+      {
+        "object": "Fomalhaut",
+        "reason": "It lies in the south at a similar height, so it could be mistaken for the light, but it stays fixed in place and cannot stop, jump, or climb."
+      }
+    ],
+    "checks": [
+      {
+        "asked": {
+          "latitude": 38.26,
+          "longitude": -122.04,
+          "local_time": "1948-12-03 20:15",
+          "timezone": "America/Los_Angeles",
+          "margin_minutes": 30
+        },
+        "found": {
+          "sun_altitude_degrees": -28.3,
+          "moon_and_planets": [
+            {
+              "name": "Moon",
+              "visible_from": "1948-12-03 19:45:00",
+              "visible_until": "1948-12-03 19:45:00",
+              "direction": "SW to SW",
+              "altitude_degrees": [
+                5,
+                5
+              ],
+              "magnitude": null
+            }
+          ],
+          "bright_stars": [
+            {
+              "name": "Vega",
+              "visible_from": "1948-12-03 19:45:00",
+              "visible_until": "1948-12-03 20:45:00",
+              "direction": "NW to NW",
+              "altitude_degrees": [
+                34,
+                24
+              ],
+              "magnitude": 0.0
+            },
+            {
+              "name": "Capella",
+              "visible_from": "1948-12-03 19:45:00",
+              "visible_until": "1948-12-03 20:45:00",
+              "direction": "NE to NE",
+              "altitude_degrees": [
+                29,
+                38
+              ],
+              "magnitude": 0.1
+            },
+            {
+              "name": "Rigel",
+              "visible_from": "1948-12-03 20:22:00",
+              "visible_until": "1948-12-03 20:45:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                5,
+                10
+              ],
+              "magnitude": 0.2
+            },
+            {
+              "name": "Betelgeuse",
+              "visible_from": "1948-12-03 20:12:00",
+              "visible_until": "1948-12-03 20:45:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                5,
+                12
+              ],
+              "magnitude": 0.5
+            },
+            {
+              "name": "Altair",
+              "visible_from": "1948-12-03 19:45:00",
+              "visible_until": "1948-12-03 20:45:00",
+              "direction": "W to W",
+              "altitude_degrees": [
+                33,
+                21
+              ],
+              "magnitude": 0.8
+            },
+            {
+              "name": "Aldebaran",
+              "visible_from": "1948-12-03 19:45:00",
+              "visible_until": "1948-12-03 20:45:00",
+              "direction": "E to E",
+              "altitude_degrees": [
+                21,
+                33
+              ],
+              "magnitude": 0.9
+            },
+            {
+              "name": "Fomalhaut",
+              "visible_from": "1948-12-03 19:45:00",
+              "visible_until": "1948-12-03 20:45:00",
+              "direction": "S to S",
+              "altitude_degrees": [
+                21,
+                18
+              ],
+              "magnitude": 1.2
+            },
+            {
+              "name": "Deneb",
+              "visible_from": "1948-12-03 19:45:00",
+              "visible_until": "1948-12-03 20:45:00",
+              "direction": "NW to NW",
+              "altitude_degrees": [
+                58,
+                48
+              ],
+              "magnitude": 1.2
+            }
+          ],
+          "satellites": {
+            "checked": false,
+            "reason": "No orbit data loaded"
+          }
+        }
+      }
+    ],
+    "cost": 0.001451
+  }
+]

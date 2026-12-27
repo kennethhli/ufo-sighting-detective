@@ -62,6 +62,14 @@ def test_cli_says_when_satellites_were_not_checked(capsys):
     assert "Not checked" in output
 
 
+def test_cli_says_venus_is_hard_to_spot_in_daylight(capsys):
+    fresno = ["--lat", "36.7378", "--lon", "-119.7871", "--tz", "America/Los_Angeles"]
+    main([*fresno, "--time", "2023-03-01 14:00"])
+    assert "magnitude -3.9 (hard to spot in daylight)" in capsys.readouterr().out
+    main([*fresno, "--time", "2023-03-01 18:30"])
+    assert "hard to spot" not in capsys.readouterr().out
+
+
 @pytest.mark.parametrize(
     "extra",
     [

@@ -4,8 +4,8 @@ import argparse
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from .observer import Observer, TimeWindow
-from .planets import check_planets
+from .observer import Observer, TimeWindow, timescale
+from .planets import SUNRISE, check_planets
 from .satellites import check_satellites, load_tles
 from .stars import check_stars
 
@@ -47,9 +47,11 @@ def main(argv=None) -> None:
         sightings = check(args.observer, args.window)
         for s in sightings:
             brightness = "" if s.magnitude is None else f", magnitude {s.magnitude:.1f}"
+            sun = args.observer.sun_altitude(timescale().from_datetime(s.start))
+            hint = " (hard to spot in daylight)" if s.name == "Venus" and sun > SUNRISE else ""
             print(
                 f"  {s.name:<14} {clock(s.start)}-{clock(s.end)}  "
-                f"{s.direction}, {s.start_altitude:.0f}° up{brightness}"
+                f"{s.direction}, {s.start_altitude:.0f}° up{brightness}{hint}"
             )
         if not sightings:
             print("  None visible")

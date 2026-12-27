@@ -58,9 +58,32 @@ def test_reports_only_what_was_visible():
     assert names == ["Moon", "Jupiter", "Mars", "Saturn"]
 
 
-def test_planets_are_hidden_in_daylight():
-    noon = datetime(2023, 3, 1, 20, 0, tzinfo=UTC)
-    assert all(s.name == "Moon" for s in check_planets(FRESNO, around(noon)))
+def names(place, when):
+    return [s.name for s in check_planets(place, around(when))]
+
+
+def test_only_the_moon_and_venus_show_in_daylight():
+    # Jupiter was up right beside Venus, but it's too faint
+    afternoon = datetime(2023, 3, 1, 22, 0, tzinfo=UTC)
+    assert names(FRESNO, afternoon) == ["Moon", "Venus"]
+
+
+def test_venus_is_lost_in_the_glare_near_the_sun():
+    # It was only about a degree from the Sun that week
+    assert "Venus" not in names(FRESNO, datetime(2024, 6, 4, 20, 0, tzinfo=UTC))
+
+
+def test_a_new_moon_is_not_listed():
+    # Hours before the eclipse, so the Moon was up but right by the Sun
+    assert "Moon" not in names(FRESNO, datetime(2024, 4, 8, 16, 0, tzinfo=UTC))
+
+
+def test_a_thin_moon_shows_after_sunset_but_not_before():
+    # Two days after new, about 20 degrees from the Sun
+    window = TimeWindow.around(datetime(2024, 4, 10, 2, 30, tzinfo=UTC), timedelta(hours=1))
+    moon = next(s for s in check_planets(FRESNO, window) if s.name == "Moon")
+    assert moon.start > window.start
+    assert FRESNO.sun_altitude(timescale().from_datetime(moon.start)) == pytest.approx(-1, abs=0.4)
 
 
 def test_sighting_ends_when_planet_sets():

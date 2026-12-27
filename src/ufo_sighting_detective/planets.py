@@ -13,6 +13,15 @@ STEP = timedelta(minutes=1)
 # Any lower and trees, buildings or haze usually get in the way
 MIN_ALTITUDE = 5.0
 
+# Sunrise and sunset, allowing for the Sun's size and the air bending its light
+SUNRISE = -0.833
+
+# How far something has to be from the Sun before you could pick it out of the glare, in degrees
+# Also rules of thumb, a skilled observer who knows where to look can do better
+MIN_VENUS_GAP = 20.0
+MIN_MOON_GAP = 12.0
+MIN_DAYTIME_MOON_GAP = 25.0
+
 # No Uranus or Neptune, nobody is spotting those by accident
 PLANETS = {
     "Mercury": "mercury",
@@ -45,11 +54,11 @@ def faintest_visible(sun_altitude: np.ndarray) -> np.ndarray:
     """How bright something has to be before a regular person would notice it
 
     These numbers are rules of thumb, not measurements
-    Lower means brighter, so -inf means nothing stands a chance
+    Lower means brighter, and in daylight only Venus stands a chance
     """
     return np.select(
-        [sun_altitude > -0.833, sun_altitude > -6, sun_altitude > -12],
-        [-np.inf, -2.0, 1.0],
+        [sun_altitude > SUNRISE, sun_altitude > -6, sun_altitude > -12],
+        [-3.5, -2.0, 1.0],
         default=3.0,
     )
 
@@ -59,20 +68,26 @@ def check_planets(observer: Observer, window: TimeWindow) -> list[Sighting]:
     moments = window.samples(STEP)
     times = timescale().from_datetimes(moments)
     here = observer.in_solar_system.at(times)
-    limit = faintest_visible(observer.sun_altitude(times))
+    sun = here.observe(ephemeris()["sun"]).apparent()
+    sun_altitude = sun.altaz()[0].degrees
+    daylight = sun_altitude > SUNRISE
+    limit = faintest_visible(sun_altitude)
 
     sightings = []
     for name, key in {"Moon": "moon", **PLANETS}.items():
         astrometric = here.observe(ephemeris()[key])
-        altitude, azimuth, _ = astrometric.apparent().altaz()
+        apparent = astrometric.apparent()
+        altitude, azimuth, _ = apparent.altaz()
+        gap = apparent.separation_from(sun).degrees
         altitude, azimuth = altitude.degrees, azimuth.degrees
         up = altitude >= MIN_ALTITUDE
         if name == "Moon":
-            # You can often see the Moon in daylight, though a thin crescent is easy to miss
+            # Near a new Moon there's only a sliver lit, and it's lost in the glare
+            up &= gap >= np.where(daylight, MIN_DAYTIME_MOON_GAP, MIN_MOON_GAP)
             magnitude = None
         else:
             magnitude = np.asarray(planetary_magnitude(astrometric))
-            up &= magnitude <= limit
+            up &= (magnitude <= limit) & (~daylight | (gap >= MIN_VENUS_GAP))
         sightings += find_sightings(name, moments, up, altitude, azimuth, magnitude)
     return brightest_first(sightings)
 

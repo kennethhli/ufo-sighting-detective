@@ -68,7 +68,7 @@ I checked it against [NASA's JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). 
 
 Star positions come from the [Hipparcos catalog](https://heasarc.gsfc.nasa.gov/W3Browse/all/hipparcos.html) and match [Astropy](https://www.astropy.org) within 0.02°.
 
-The detective is still a work in progress. On 20 real UFO cases from the 1940s, it agreed with the Air Force on 7. [Here's how it was tested and what it got wrong](evals/README.md).
+The detective is still a work in progress. In its first test, on 20 real UFO cases from the 1940s, it agreed with the Air Force on 7. I've fixed some of what went wrong since, but it hasn't been tested on new cases yet. [Here's how it was tested and what it got wrong](evals/README.md).
 
 It doesn't know everything, either:
 
@@ -76,7 +76,7 @@ It doesn't know everything, either:
 - It can't tell how bright a satellite was, so some may have been too faint to notice.
 - It only knows the 21 brightest stars.
 - It doesn't look at planes, meteors, or rocket launches.
-- How bright a planet or star has to be to stand out at dusk is a rule of thumb.
+- How bright a planet or star has to be to stand out at dusk, or how far Venus and the Moon have to be from the Sun in daylight, is a rule of thumb.
 - Claude works out the coordinates from the place name, so a tiny town could be a bit off.
 
 ## Running the tests
