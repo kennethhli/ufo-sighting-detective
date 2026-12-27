@@ -71,10 +71,14 @@ def show(results: list[dict]) -> None:
 def main(argv=None, client: anthropic.Anthropic | None = None) -> None:
     parser = argparse.ArgumentParser(description="Score the detective on the Blue Book cases.")
     parser.add_argument("--model", choices=PRICES, default=DEFAULT_MODEL)
+    parser.add_argument(
+        "--cases", type=Path, default=HERE / "blue_book.json", help="which set of cases to use"
+    )
     parser.add_argument("--out", type=Path, help="where to save the full answers")
     args = parser.parse_args(argv)
 
-    out = args.out or HERE / "results" / f"{args.model}.json"
+    name = args.model if args.cases.stem == "blue_book" else f"{args.model}-{args.cases.stem}"
+    out = args.out or HERE / "results" / f"{name}.json"
     if out.exists():
         # Rerunning until the score looks good would be cheating
         sys.exit(f"{out} already exists. Use --out to save this run somewhere else")
@@ -82,7 +86,7 @@ def main(argv=None, client: anthropic.Anthropic | None = None) -> None:
         load_dotenv(find_dotenv(usecwd=True))
         client = anthropic.Anthropic(max_retries=5)
 
-    entries = json.loads((HERE / "blue_book.json").read_text())
+    entries = json.loads(args.cases.read_text())
     detective = Detective(client, args.model)
     with ThreadPoolExecutor(4) as pool:
         results = list(pool.map(lambda entry: run_case(detective, entry), entries))

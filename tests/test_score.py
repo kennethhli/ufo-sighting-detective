@@ -1,3 +1,5 @@
+import json
+
 import pytest
 import score
 from fake_claude import FakeClaude, asks_for_sky, gives_verdict, message
@@ -63,3 +65,12 @@ def test_will_not_replace_an_earlier_result(tmp_path):
     with pytest.raises(SystemExit, match="already exists"):
         score.main(["--out", str(old)], client=FakeClaude().client)
     assert old.read_text() == "first run"
+
+
+def test_can_score_another_set_of_cases(tmp_path):
+    cases = tmp_path / "other.json"
+    cases.write_text(json.dumps([ENTRY]))
+    out = tmp_path / "out.json"
+    claude = FakeClaude(asks_for_sky(), gives_verdict(verdict="unchecked", object="meteor"))
+    score.main(["--cases", str(cases), "--out", str(out)], client=claude.client)
+    assert [result["id"] for result in json.loads(out.read_text())] == ["x"]

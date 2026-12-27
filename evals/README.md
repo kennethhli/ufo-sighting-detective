@@ -1,14 +1,14 @@
 # The Blue Book cases
 
-20 real UFO reports from 1947 to 1949, taken from Project Blue Book, the US Air Force's old UFO files. They're for testing whether the detective reaches the same answer the Air Force did.
+39 real UFO reports from 1947 to 1949, in two sets, taken from Project Blue Book, the US Air Force's old UFO files. They're for testing whether the detective reaches the same answer the Air Force did.
 
 ## Where they come from
 
-The files are [on the Internet Archive](https://archive.org/details/ProjectBlueBook_1940s_case_files), marked as public domain. The conclusions come from the record cards and the [Air Force's own index](https://archive.org/details/ProjectBlueBookIndexes). Each case in `blue_book.json` links to its scan.
+The files are [on the Internet Archive](https://archive.org/details/ProjectBlueBook_1940s_case_files), marked as public domain. The conclusions come from the record cards and the [Air Force's own index](https://archive.org/details/ProjectBlueBookIndexes). Each case links to its scan.
 
 The reports are short summaries of what the witnesses said, not quotes. Claude wrote them from the files. They leave out names and what the Air Force decided.
 
-## How they were picked
+## How the first 20 were picked
 
 The rule was written before reading any of the cases:
 
@@ -54,9 +54,20 @@ Its average confidence was 54%, but it only agreed 35% of the time.
 
 The sky checker now lists Venus in daylight and leaves out a Moon that's too close to the Sun to see. The detective also got better instructions on what meteors, balloons, and aircraft look like, and on when to say "unexplained".
 
-On the same 20 cases it then agreed on 12. **That's practice, not a real score**, because the fixes came from studying these cases. It needs new cases for a fair one.
+On the same 20 cases it then agreed on 12. **That's practice, not a real score**, because the fixes came from studying these cases. The second set below is for a fair one.
 
 It still mixes up meteors and aircraft (1 of 4 meteors), and it got one case wrong that it had right before: the Moon in Limona, Florida.
+
+## The second set
+
+`blue_book_2.json` has 19 new cases for testing the fixes fairly. They were picked and saved after the fixes were done, and the detective hasn't been run on them yet.
+
+They come from further down the same shuffled list, starting at 129, with the same rules and group sizes. Two things are different:
+
+- Files already opened while picking the first set were left out, so nothing here could have shaped the fixes. "Opened" means more than 10% of the text had been looked at.
+- There are 6 stars and planets instead of 7, because the unread files ran out.
+
+Claude wrote these summaries too, knowing both the official answers and what the detective had gotten wrong before, so some bias is possible.
 
 ## Run it yourself
 
@@ -65,5 +76,7 @@ The full answers are in [`results/`](results/). The practice run ends in `-pract
 ```bash
 uv run python evals/score.py --out evals/results/another-run.json
 ```
+
+For the second set, add `--cases evals/blue_book_2.json`.
 
 The scoring rules were written before the first run. It has to name the same thing as the Air Force, and "unexplained" only counts for unidentified cases. Answers can change a little from run to run.
