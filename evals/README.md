@@ -60,7 +60,7 @@ It still mixes up meteors and aircraft (1 of 4 meteors), and it got one case wro
 
 ## The second set
 
-`blue_book_2.json` has 19 new cases for testing the fixes fairly. They were picked and saved after the fixes were done, and the detective hasn't been run on them yet.
+`blue_book_2.json` has 19 new cases for testing the fixes fairly. They were picked and saved after the fixes were done, before the detective had seen any of them.
 
 They come from further down the same shuffled list, starting at 129, with the same rules and group sizes. Two things are different:
 
@@ -69,14 +69,41 @@ They come from further down the same shuffled list, starting at 129, with the sa
 
 Claude wrote these summaries too, knowing both the official answers and what the detective had gotten wrong before, so some bias is possible.
 
+## The fair test
+
+It agreed with the Air Force on **8 of 19** new cases, using Claude Haiku 5.5 on December 27, 2026. It was run once, and it cost about 3 cents.
+
+| What the Air Force said | First run, before the fixes | Fair test, after the fixes |
+|---|---|---|
+| Star or planet (or Moon, first run only) | 2 of 7 | 3 of 6 |
+| Meteor | 0 of 4 | 1 of 4 |
+| Balloon | 2 of 3 | 3 of 3 |
+| Aircraft | 1 of 3 | 1 of 3 |
+| Unidentified | 2 of 3 | 0 of 3 |
+| Total | 7 of 20 (35%) | 8 of 19 (42%) |
+
+That's too close to say the fixes helped. The two runs used different cases, and one case either way is about 5 points. The 12 of 20 from practice didn't hold up.
+
+What went wrong this time:
+
+- **It says "aircraft" too often.** It called all three unidentified cases aircraft, and two of the meteors. The new instructions may have pushed it too far away from "unexplained".
+- **It checked the wrong hour.** 11 of the reports name their clock, like Central Standard Time, and it looked an hour too early on 4 of them. One was a lucky match: at the time given in the Port O'Connor report, Venus had already set.
+- **Two of the Air Force's answers don't fit the sky.** Jupiter never rose at Point Barrow that day, and Venus had already set at Camp Hood. These still count as misses, because the scoring rules were set beforehand.
+
+Its average confidence was 53%, and it agreed 42% of the time.
+
+The time zone problem has since been fixed. In a quick check on those 4 cases, it used the right clock every time. It now gets Venus in Richmond, Indiana, and loses the lucky match at Port O'Connor. The score above is still from before that fix.
+
+These cases have been studied now, so any new fixes will need new cases for a fair test.
+
 ## Run it yourself
 
-The full answers are in [`results/`](results/). The practice run ends in `-practice`. To run it again:
+The full answers are in [`results/`](results/). The practice run ends in `-practice`, and the fair test ends in `-blue_book_2`. To run it again:
 
 ```bash
 uv run python evals/score.py --out evals/results/another-run.json
 ```
 
-For the second set, add `--cases evals/blue_book_2.json`.
+For the second set, add `--cases evals/blue_book_2.json` and pick a new `--out` name.
 
 The scoring rules were written before the first run. It has to name the same thing as the Air Force, and "unexplained" only counts for unidentified cases. Answers can change a little from run to run.
