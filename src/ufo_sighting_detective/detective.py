@@ -1,6 +1,7 @@
 """Reads a sighting report, checks the sky, and works out what the person probably saw"""
 
 import json
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Literal, get_args
 
@@ -83,10 +84,11 @@ don't fit anything in the sky or any ordinary cause. Say which details don't fit
 Set object to null for unexplained and not_enough_information. Confidence is the chance, from 0 \
 to 100, that your verdict is right.
 
-Write for a general reader, in plain words. The summary is one or two short sentences that lead \
-with the answer. List only the two or three strongest pieces of evidence, one short sentence each. \
-In ruled_out, include only things someone could really have mistaken for this sighting, two at \
-most, and leave it empty if there aren't any.
+Write for a general reader, in plain words, and say "the sky check" instead of check_sky. The \
+summary is one or two short sentences that lead with the answer. List only the two or three \
+strongest pieces of evidence, one short sentence each. In ruled_out, include only things someone \
+could really have mistaken for this sighting, two at most, and leave it empty if there aren't \
+any.
 
 Don't force a match. A star, planet, or the Moon has to be in the right direction and stay in \
 view, so it can't explain a single flash. check_sky leaves out anything too low, too faint, or \
@@ -188,6 +190,12 @@ class Detective:
         self.satellites = satellites
 
     def solve(self, report: str) -> Case:
+        """Investigate a report and return the finished case"""
+        *_, case = self.investigate(report)
+        return case
+
+    def investigate(self, report: str) -> Iterator[dict | Case]:
+        """Hand over each sky check as it happens, then the finished case"""
         if not report.strip():
             raise ValueError("The report is empty")
         if len(report) > MAX_REPORT_LENGTH:
@@ -217,11 +225,13 @@ class Detective:
             messages.append({"role": "assistant", "content": response.content})
 
             if response.stop_reason == "tool_use":
+                done = len(checks)
                 results = [
                     self._run_tool(block, checks)
                     for block in response.content
                     if block.type == "tool_use"
                 ]
+                yield from checks[done:]
                 messages.append({"role": "user", "content": results})
             elif response.stop_reason == "end_turn":
                 try:
@@ -231,7 +241,8 @@ class Detective:
                         {"role": "user", "content": f"That verdict can't be used: {problem}"}
                     )
                 else:
-                    return Case(verdict, self.model, checks, input_tokens, output_tokens)
+                    yield Case(verdict, self.model, checks, input_tokens, output_tokens)
+                    return
             else:
                 # Cut off or refused, and any tool calls in here might be half finished
                 raise DetectiveError(f"Claude stopped early: {response.stop_reason}")

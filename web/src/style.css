@@ -1,0 +1,333 @@
+:root {
+  --paper: #eef2f6;
+  --sheet: #ffffff;
+  --ink: #16233a;
+  --quiet: #51607a;
+  --line: #c9d3df;
+  --blue: #24509c;
+  --amber: #f6d98a;
+  font: 17px/1.55 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+header,
+main,
+footer {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+header {
+  padding-top: 3rem;
+  padding-bottom: 1.75rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+header p {
+  margin: 0.75rem 0 0;
+  max-width: 38rem;
+  font-size: 1.15rem;
+  color: var(--quiet);
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 2.25rem 0 0.75rem;
+}
+
+form {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+label {
+  font-weight: 650;
+  font-size: 1.15rem;
+}
+
+#hint,
+#privacy {
+  margin: 0.15rem 0 0.75rem;
+  color: var(--quiet);
+  font-size: 0.95rem;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid #8796ac;
+  border-radius: 6px;
+  resize: vertical;
+}
+
+textarea::placeholder {
+  color: #5d6b83;
+}
+
+.send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 1rem;
+}
+
+#privacy {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.send button {
+  padding: 0.6rem 1.4rem;
+  font-weight: 650;
+  color: #fff;
+  background: var(--blue);
+  border: 0;
+  border-radius: 6px;
+}
+
+.send button:hover:enabled {
+  background: #1b3f7d;
+}
+
+.send button:disabled {
+  background: #66758d;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.examples button {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.85rem 1rem;
+  line-height: 1.35;
+  text-align: left;
+  color: inherit;
+  background: #dbe5f1;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.examples button:hover {
+  border-color: var(--blue);
+}
+
+.examples button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--blue);
+}
+
+.examples span {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+article {
+  margin-top: 2rem;
+  scroll-margin-top: 1rem;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+blockquote {
+  margin: 0;
+  padding: 1.5rem;
+  max-width: 46rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.steps {
+  margin: 0;
+  padding: 0 1.5rem 1.25rem 2.9rem;
+  color: var(--quiet);
+}
+
+.sky {
+  margin: 0;
+}
+
+.sky-scroll {
+  overflow-x: auto;
+}
+
+.sky svg {
+  display: block;
+  width: 100%;
+  min-width: 44rem;
+}
+
+.sky figcaption {
+  padding: 0.6rem 1.5rem 0;
+  font-size: 0.9rem;
+  color: var(--quiet);
+}
+
+.air-high {
+  stop-color: #0b1730;
+}
+.air-low {
+  stop-color: #274472;
+}
+.twilight .air-high {
+  stop-color: #1c3560;
+}
+.twilight .air-low {
+  stop-color: #a8634d;
+}
+.day .air-high {
+  stop-color: #1f5f9f;
+}
+.day .air-low {
+  stop-color: #3f7fb4;
+}
+
+.sky svg text {
+  font-size: 15px;
+  fill: #fff;
+}
+
+.sky .guide line {
+  stroke: #fff;
+  stroke-opacity: 0.22;
+  stroke-dasharray: 2 7;
+}
+
+.sky .guide text {
+  font-size: 13px;
+  fill-opacity: 0.85;
+}
+
+.dot {
+  fill: #fff;
+}
+.planet .dot {
+  fill: var(--amber);
+}
+.moon .dot {
+  fill: #f3f0e4;
+}
+.ring {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2;
+}
+
+.sky svg .chosen text {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ground {
+  fill: #0a1426;
+}
+
+.sky svg .compass {
+  text-anchor: middle;
+  font-weight: 600;
+}
+
+.verdict {
+  padding: 1.5rem;
+  max-width: 46rem;
+}
+
+.verdict h2 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.confidence {
+  margin: 0.25rem 0 0;
+  color: var(--quiet);
+}
+
+.summary {
+  font-size: 1.1rem;
+}
+
+.verdict h3 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+.verdict ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.verdict li + li {
+  margin-top: 0.4rem;
+}
+
+.official {
+  margin: 1.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.problem {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  font-weight: 600;
+  color: #97261c;
+}
+
+a {
+  color: var(--blue);
+}
+
+footer {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  font-size: 0.95rem;
+  color: var(--quiet);
+}

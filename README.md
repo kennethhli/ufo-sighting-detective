@@ -64,6 +64,20 @@ ANTHROPIC_API_KEY=your-key-here
 
 It uses Claude Haiku unless you pick another model with `--model`.
 
+## Run the website
+
+There's also a web page that shows the detective working, with a map of the sky it checked. You'll need [Node.js](https://nodejs.org) to build it:
+
+```bash
+npm --prefix web install
+npm --prefix web run build
+uv run ufo-web
+```
+
+Then open http://127.0.0.1:8000. The example cases use saved answers, so they work without an API key. New reports are limited to 50 a day, which you can change with `DAILY_LIMIT` in `.env`.
+
+The website doesn't check satellites.
+
 ## Can you trust it?
 
 I checked it against [NASA's JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). The Sun, Moon, and planets land within 0.02° of NASA's positions. The space station is within 0.5° when the orbit data is less than two days old.
@@ -85,6 +99,7 @@ It doesn't know everything, either:
 
 ```bash
 uv run pytest
+npm --prefix web test
 ```
 
 The tests use pre-written replies instead of the real Claude, so they're free and don't need a key.

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "1948-03-9670072",
+    "title": "A yellow-orange oval over Smyrna, Tennessee",
+    "report": "March 7, 1948, at 8:55 PM Central Standard Time, Smyrna, Tennessee. Three of us at the air base saw a yellow-orange oval, like a flare, between west and northwest and about five degrees above the horizon. It moved away very slowly and faded into the horizon after about 45 minutes. The night was clear and there was no sound.",
+    "air_force": "Venus",
+    "source": "https://archive.org/download/ProjectBlueBook_1940s_case_files/1948-03-9670072-Smyrna-Tenn--104-.pdf",
+    "verdict": {
+      "verdict": "identified",
+      "object": "Venus",
+      "confidence": 70,
+      "summary": "The sighting most likely was Venus, low in the west as it set. It was very bright and about 5 degrees up at the end of its visibility, and it dropped below the horizon around 8:43 PM.",
+      "evidence": [
+        "check_sky lists Venus in the west at about 15 degrees up at 7:55 PM, dropping to about 5 degrees by 8:43 PM, then setting, which matches the witness's west-to-northwest position, low height, and fading into the horizon.",
+        "Venus is very bright (magnitude -4.2), and when low it can look yellow-orange and flare-like through haze, which fits the witness's description.",
+        "The witness's 8:55 PM start time is about 12 minutes later than the time Venus was still visible at that height, a plausible error for a recollection from 1948, while the roughly 45-minute duration fits the period Venus was in view."
+      ],
+      "ruled_out": [
+        {
+          "object": "Arcturus",
+          "reason": "It is bright and low in the east, the opposite side of the sky from where the witness saw the object."
+        },
+        {
+          "object": "Capella",
+          "reason": "It is in the northwest, but it is high in the sky (45 to 66 degrees), not 5 degrees above the horizon, and it does not set during the window."
+        }
+      ]
+    },
+    "asked": [
+      {
+        "latitude": 35.98,
+        "longitude": -86.52,
+        "local_time": "1948-03-07 20:55",
+        "timezone": "America/Chicago",
+        "margin_minutes": 60
+      }
+    ]
+  },
+  {
+    "id": "1948-06-9670505",
+    "title": "A ball of fire over South Knoxville, Tennessee",
+    "report": "June 30, 1948, at 9:40 PM local time, South Knoxville, Tennessee. An orange ball of fire crossed the sky going west and disappeared over the horizon. It trailed a bluish streamer that gave off sparks. It looked about 30,000 feet up and was moving at maybe 1,000 miles per hour. I had it in sight for about three seconds, though someone else who saw it said three minutes.",
+    "air_force": "meteor",
+    "source": "https://archive.org/download/ProjectBlueBook_1940s_case_files/1948-06-9670505-SKnoxville-Tenn-136-.pdf",
+    "verdict": {
+      "verdict": "unchecked",
+      "object": "meteor",
+      "confidence": 75,
+      "summary": "Nothing check_sky covers fits a fast orange ball that streaked west and dropped below the horizon, but a fireball meteor matches the report well. The tool does not track meteors, so this is a best guess, not a confirmed match.",
+      "evidence": [
+        "The witness describes a fast-moving orange fireball with a bluish trail and sparks, which is typical of a bright meteor breaking up.",
+        "It was dusk (the Sun was 8 degrees below the horizon), and the object dropped toward the horizon, as meteors do.",
+        "Three seconds is typical for a meteor, and a glowing trail that lingers for minutes is consistent with the second observer's three-minute estimate."
+      ],
+      "ruled_out": [
+        {
+          "object": "Saturn",
+          "reason": "It was low in the west at the right time, but it shines steadily and does not move across the sky or leave a trail."
+        }
+      ]
+    },
+    "asked": [
+      {
+        "latitude": 35.96,
+        "longitude": -83.92,
+        "local_time": "1948-06-30 21:40",
+        "timezone": "America/New_York",
+        "margin_minutes": 30
+      }
+    ]
+  },
+  {
+    "id": "1948-07-9670602",
+    "title": "Something round over Van Nuys, California",
+    "report": "Van Nuys, California, on the evening of July 22, 1948, between about 7:30 and 8:00 PM Pacific Daylight Time. My wife and I were having dinner on a patio when we saw a round object high overhead in a cloudless sky. At first it looked like a weather balloon at about 2,000 feet, but it was very steady even though the wind was gusty. It had a bluish glow like a fluorescent lamp and turned orange as the sun set. Over about an hour it moved around 25 degrees from the east toward the sun. Then it went out like a lamp being switched off.",
+    "air_force": "balloon",
+    "source": "https://archive.org/download/ProjectBlueBook_1940s_case_files/1948-07-9670602-VanNuys-Calif--163-.pdf",
+    "verdict": {
+      "verdict": "unchecked",
+      "object": "balloon",
+      "confidence": 40,
+      "summary": "Nothing the sky check covers fits this report, so the best guess is an ordinary balloon, though the case is weak. The round, steady, slowly drifting object that changed color at sunset matches a balloon better than any star or planet.",
+      "evidence": [
+        "The only bright object in the window was Jupiter, low in the southeast at about 26 to 29 degrees, not high overhead, so it does not match the witness's position.",
+        "The witness describes a round object drifting about 25 degrees over an hour and staying steady despite gusty wind, which fits a balloon better than a point of light.",
+        "The color change from bluish to orange as the sun set is a known balloon effect near sunset."
+      ],
+      "ruled_out": [
+        {
+          "object": "Jupiter",
+          "reason": "It was low in the southeast and was not high overhead as the witness describes, and a planet would not glow blue and turn orange."
+        }
+      ]
+    },
+    "asked": [
+      {
+        "latitude": 34.19,
+        "longitude": -118.45,
+        "local_time": "1948-07-22 19:45",
+        "timezone": "America/Los_Angeles",
+        "margin_minutes": 45
+      }
+    ]
+  },
+  {
+    "id": "1949-06-6309123",
+    "title": "An orange light over Kirtland Air Force Base, New Mexico",
+    "report": "Kirtland Air Force Base, New Mexico, June 27, 1949, from 1:38 to 1:40 AM local time. From a second-floor window I saw a round light a little bigger and more orange than the brightest star. It was about 30 degrees up in the west-southwest when I first saw it, passed almost straight overhead, and went behind a building at about 110 degrees. The whole trip took around two minutes. When it slowed down the light got dimmer, and when it sped up it flared and seemed to have a short, faint, fan-shaped trail. No sound. The night was clear and dark.",
+    "air_force": "aircraft",
+    "source": "https://archive.org/download/ProjectBlueBook_1940s_case_files/1949-06-6309123-KirklandAFB-NewMexico-385-.pdf",
+    "verdict": {
+      "verdict": "unexplained",
+      "object": null,
+      "confidence": 70,
+      "summary": "A bright orange light crossing the whole sky in about two minutes, changing speed, brightness, and trail, doesn't match anything visible that night from Kirtland Air Force Base. The check found no planet, star, or Moon that moved across the sky in that way.",
+      "evidence": [
+        "Jupiter was in the south at about 34 degrees, while the witness's light began low in the west-southwest and passed overhead, so the direction and path don't fit.",
+        "Planets and stars stay put over a couple of minutes, but the witness describes a light that moved about 110 degrees across the sky in two minutes.",
+        "The witness says the light sped up, slowed, dimmed, and flared with a fan-shaped trail, which doesn't fit a steady planet, star, or the Moon; satellites were not checked because no orbit data was loaded."
+      ],
+      "ruled_out": [
+        {
+          "object": "Jupiter",
+          "reason": "It was in the south at about 34 degrees and stayed there, so it couldn't start in the west-southwest and cross the sky."
+        },
+        {
+          "object": "Arcturus",
+          "reason": "It was low in the west at about 15 degrees and doesn't move, so it couldn't travel overhead in two minutes."
+        }
+      ]
+    },
+    "asked": [
+      {
+        "latitude": 35.04,
+        "longitude": -106.61,
+        "local_time": "1949-06-27 01:39",
+        "timezone": "America/Denver",
+        "margin_minutes": 10
+      }
+    ]
+  }
+]

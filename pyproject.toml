@@ -9,16 +9,19 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "anthropic>=2.25",
+    "fastapi>=0.169.0",
     "pydantic>=2.14.4",
     "python-dotenv>=1.2.4",
     "skyfield>=1.55",
     "skyfield-data>=7.0.0",
     "tzdata>=2026.6",
+    "uvicorn>=0.58.0",
 ]
 
 [project.scripts]
 sky-check = "ufo_sighting_detective.cli:main"
 ufo-detective = "ufo_sighting_detective.detective_cli:main"
+ufo-web = "ufo_sighting_detective.web:main"
 
 [build-system]
 requires = ["uv_build>=0.11.26,<0.12.0"]
@@ -26,6 +29,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
