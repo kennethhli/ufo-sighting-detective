@@ -74,7 +74,7 @@ npm --prefix web run build
 uv run ufo-web
 ```
 
-Then open http://127.0.0.1:8000. The example cases use saved answers, so they work without an API key. New reports are limited to 50 a day, which you can change with `DAILY_LIMIT` in `.env`.
+Then open http://127.0.0.1:8000. The example cases use saved answers, so they work without an API key. New reports are limited to 5 a day per visitor and 50 a day in total. You can change those with `VISITOR_LIMIT` and `DAILY_LIMIT` in `.env`. Visitors are told apart by internet address, and saved addresses are cleared when the first report of a new day comes in.
 
 The website doesn't check satellites.
 
